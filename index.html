@@ -1,0 +1,2273 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Học máy · 170 câu trắc nghiệm</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5fa;color:#1b2741;font:16px/1.55 'Segoe UI',Arial,sans-serif}header{background:#17243e;color:white}header div,main{max-width:1130px;margin:auto;padding:20px 26px}header div,footer,.row,.tools{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}header b{font-size:20px;letter-spacing:-.4px}header b:before{content:'✓';display:inline-block;background:#77e5c5;color:#102a3e;border-radius:9px;padding:1px 9px;margin-right:12px}header span{color:#bed0e7;font-size:14px}main{padding-top:30px}.tools{justify-content:start;margin-bottom:22px}button,select,input{border-radius:11px;border:1px solid #d5dbea;background:white;color:inherit;font:inherit;padding:10px 15px;cursor:pointer;font-weight:600}select{max-width:100%;flex:1;min-width:210px}button:enabled:hover{border-color:#5366d7;color:#344cc3;background:#eff2ff}button:disabled{opacity:.5;cursor:default}.primary,.primary:enabled:hover{background:#394ec3;color:white;border-color:#394ec3}.layout{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:22px;align-items:start}article,aside,dialog{background:white;border:1px solid #dfe4ef;border-radius:19px;padding:28px;box-shadow:0 4px 12px #24365005}aside{padding:21px}small,.muted{color:#62718a;font-size:14px}h1{font-size:clamp(21px,2vw,26px);line-height:1.35;margin:11px 0 23px;overflow-wrap:anywhere}h2{font-size:18px;margin:0 0 12px}.tag{font-size:14px;font-weight:700;color:#394ec3}.choice{width:100%;display:flex;gap:14px;align-items:center;text-align:left;margin:11px 0;font-weight:500;padding:14px 16px;line-height:1.45}.choice b{background:#eef1f7;border-radius:9px;padding:5px 0;text-align:center;flex:none;width:35px}.choice:disabled{opacity:1}.choice.good,#map .good{background:#e4f8ef;color:#066746;border-color:#8fd6b6}.choice.bad,#map .bad{background:#ffe9e9;color:#ab2834;border-color:#eca6ac}.choice.good b{background:#147b5a;color:white}.choice.bad b{background:#b53242;color:white}#feedback{margin:20px 0;background:#f2f6fb;border-radius:12px;padding:17px;overflow-wrap:anywhere}#feedback p{margin:8px 0}#feedback strong{color:#146a52}#feedback .wrong{color:#a52638}footer{margin-top:25px;border-top:1px solid #e5e9f3;padding-top:20px}progress{width:100%;height:10px;accent-color:#4355ca;margin:12px 0}.stats{display:flex;justify-content:space-between;text-align:center;font-size:13px;color:#52627b}.stats b{display:block;font-size:22px}.stats div:first-child{color:#067654}.stats div:nth-child(2){color:#b63444}#map{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-height:315px;overflow:auto;padding:4px;margin:15px -4px}#map button{padding:7px 0;font-size:13px;border-radius:8px}#map .active{outline:2px solid #4055cf;outline-offset:1px}aside>button{width:100%;margin-top:9px;font-size:14px}dialog{width:min(480px,94%);color:inherit}dialog::backdrop{background:#111d36aa}#note{margin:18px 0}#result p{white-space:pre-line}#topic{margin-bottom:5px}button:focus-visible{outline:3px solid #6a88ff}@media(max-width:800px){.layout{grid-template-columns:1fr}main,header div{padding:15px}article,aside{padding:18px}header span{display:none}select{flex-basis:100%}.tools{gap:8px;margin-bottom:12px}button{font-size:15px;padding:10px}.choice{padding:11px;font-size:16px}#map{grid-template-columns:repeat(6,1fr)}}@media print{header,.tools,aside,footer,#note{display:none}.layout{display:block}article{box-shadow:none}}
+</style></head>
+<body><header><div><b>Học máy</b><span>Ôn vấn đáp　 /　 8 chương　 /　 170 câu</span></div></header>
+<main><div class="tools"><select aria-label="Chọn chương" id="scope"><option value="0">Tất cả 8 chương</option></select><button id="shuffle">Trộn câu</button><button id="reset">Làm lại</button><button id="finish" class="primary">Kết quả</button></div>
+<div class="layout"><article><div class="row"><span class="tag" id="tag"></span><span class="muted" id="pos"></span></div><h1 id="question"></h1><div id="choices"></div><div id="feedback" aria-live="polite" hidden></div><footer><button id="prev">← Câu trước</button><button class="primary" id="next">Câu tiếp →</button></footer></article>
+<aside><div class="row"><b id="mode">Tiến độ</b><span id="count"></span></div><progress id="bar" aria-label="Tiến độ"></progress><div class="stats"><div><b id="right"></b>Đúng</div><div><b id="wrong"></b>Sai</div><div><b id="left"></b>Chưa làm</div></div><hr style="border:0;border-top:1px solid #e1e6ef;margin:20px 0"><b>Danh sách câu hỏi</b><div id="map"></div><button id="skip">Đến câu chưa làm</button><button id="retry">Luyện lại câu sai</button></aside></div>
+<div class="muted" id="note">Chọn một đáp án để xem lời giải. Dùng phím A–D hoặc ← → để làm bài. <span id="saved"></span><br>Câu hỏi và lựa chọn được biên soạn theo Bài tập Học máy v6, giữ số câu gốc.</div>
+<dialog id="result"><h2>Kết quả luyện tập</h2><p id="summary"></p><div class="row"><button id="closeBtn">Quay lại</button><button class="primary" id="again">Luyện lại câu sai</button></div></dialog></main>
+<script>
+const data=[
+ {
+  "id": "1.1",
+  "key": "C",
+  "title": "Theo Tom Mitchell, điều gì giúp chương trình học và cải thiện hiệu năng?",
+  "opts": [
+   "Tăng số lõi CPU",
+   "Tăng RAM",
+   "Kinh nghiệm E từ dữ liệu",
+   "Viết thêm lệnh if-else"
+  ],
+  "answer": "Theo Tom Mitchell, hiệu năng của chương trình cải thiện nhờ kinh nghiệm E đối với nhiệm vụ T và thước đo P.",
+  "detail": "Ví dụ, T là lọc thư rác, E là các thư đã gắn nhãn và P là F1 trên thư mới. Nếu F1 tăng nhờ học từ các thư ấy thì chương trình đã học. Nâng RAM chỉ giúp xử lý nhiều dữ liệu hơn."
+ },
+ {
+  "id": "1.2",
+  "key": "C",
+  "title": "Dự đoán giá cổ phiếu dưới dạng một con số thuộc bài toán nào?",
+  "opts": [
+   "Phân loại nhị phân",
+   "Phân loại đa lớp",
+   "Hồi quy",
+   "Phân cụm"
+  ],
+  "answer": "Giá cổ phiếu là giá trị số liên tục cần dự đoán, nên đây là bài toán hồi quy.",
+  "detail": "Cùng dữ liệu đó, nếu hỏi ngày mai giá tăng hay giảm thì đầu ra là nhãn và bài toán chuyển sang phân loại. Điều quyết định là kiểu kết quả cần dự đoán."
+ },
+ {
+  "id": "1.3",
+  "key": "B",
+  "title": "Tập huấn luyện có giám sát gồm gì?",
+  "opts": [
+   "Chỉ vector đặc trưng",
+   "Các cặp đặc trưng và nhãn",
+   "Nhãn ngẫu nhiên",
+   "Không cần dữ liệu"
+  ],
+  "answer": "Học có giám sát dùng các cặp đặc trưng và nhãn để học quan hệ đầu vào, đầu ra.",
+  "detail": "Với dự đoán giá nhà, x gồm diện tích và vị trí, y là giá bán. Mô hình đối chiếu f(x) với y để tính lỗi rồi điều chỉnh tham số."
+ },
+ {
+  "id": "1.4",
+  "key": "C",
+  "title": "Phát biểu nào đúng về học không giám sát?",
+  "opts": [
+   "Mọi mẫu đều phải có nhãn",
+   "Mục tiêu là dự đoán nhãn có sẵn",
+   "Tìm cấu trúc ẩn trong dữ liệu không nhãn",
+   "Luôn kém hơn học có giám sát"
+  ],
+  "answer": "Học không giám sát tìm cấu trúc trong dữ liệu chưa có nhãn, ví dụ các cụm.",
+  "detail": "Khi chỉ có lịch sử mua hàng, ta có thể nhóm khách theo hành vi tương tự. Không có nhãn đúng cho từng khách để tính trực tiếp lỗi phân loại trong lúc học."
+ },
+ {
+  "id": "1.5",
+  "key": "C",
+  "title": "K-means thuộc nhóm nào?",
+  "opts": [
+   "Hồi quy có giám sát",
+   "Phân loại có giám sát",
+   "Phân cụm không giám sát",
+   "Học tăng cường"
+  ],
+  "answer": "K-means phân cụm các điểm theo độ gần tâm, không cần nhãn lớp.",
+  "detail": "Ta chọn số cụm K, còn thuật toán tự gán mỗi điểm vào tâm gần nhất và tính lại tâm. Biết K khác với biết trước nhãn của từng mẫu."
+ },
+ {
+  "id": "1.6",
+  "key": "B",
+  "title": "Định lý Bayes dùng để làm gì?",
+  "opts": [
+   "Tính khoảng cách Euclid",
+   "Ước lượng xác suất hậu nghiệm từ bằng chứng mới",
+   "Tối thiểu MSE",
+   "Nhân ma trận"
+  ],
+  "answer": "Định lý Bayes cập nhật xác suất hậu nghiệm khi có bằng chứng mới, P(A|B) = P(B|A)P(A)/P(B).",
+  "detail": "Khi B là bằng chứng, P(A) là niềm tin ban đầu và P(A|B) là giá trị sau cập nhật. Ví dụ, muốn suy ra xác suất spam khi thấy từ “mua”, ta cần cả tần suất spam ban đầu."
+ },
+ {
+  "id": "1.7",
+  "key": "C",
+  "title": "Trong w ← w − η∇L(w), η là gì?",
+  "opts": [
+   "Gradient",
+   "Số vòng lặp",
+   "Tốc độ học",
+   "Giá trị loss"
+  ],
+  "answer": "η là tốc độ học, điều chỉnh độ lớn bước cập nhật theo gradient.",
+  "detail": "Công thức chuẩn là w mới = w cũ − η∇L(w). Nếu gradient bằng 4 và η = 0,1 thì w giảm 0,4. Trong đề, biểu thức cập nhật bị thiếu ký hiệu gradient."
+ },
+ {
+  "id": "1.8",
+  "key": "C",
+  "title": "Hàm mất mát nào thường dùng cho hồi quy?",
+  "opts": [
+   "Cross-entropy",
+   "Hinge loss",
+   "Mean Squared Error",
+   "Accuracy"
+  ],
+  "answer": "MSE lấy trung bình bình phương sai số, thường dùng cho hồi quy.",
+  "detail": "Với hai sai số −2 và 2, trung bình sai số có dấu bằng 0 dù cả hai đều sai. MSE = (4 + 4)/2 = 4. Bình phương còn làm sai số lớn chịu phạt mạnh hơn."
+ },
+ {
+  "id": "1.9",
+  "key": "B",
+  "title": "Làm mượt Laplace trong Naive Bayes nhằm mục đích gì?",
+  "opts": [
+   "Tăng tốc huấn luyện",
+   "Tránh xác suất 0 cho từ chưa gặp trong một lớp",
+   "Giảm chiều",
+   "Đưa dữ liệu về phân phối chuẩn"
+  ],
+  "answer": "Làm mượt Laplace thêm số đếm giả để tránh xác suất có điều kiện bằng 0 cho từ chưa xuất hiện trong một lớp.",
+  "detail": "Naive Bayes nhân các xác suất có điều kiện nên một thừa số 0 có thể triệt tiêu cả tích. Với V từ trong từ điển và N lượt từ trong lớp, làm mượt cộng một đổi tần suất c/N thành (c+1)/(N+V)."
+ },
+ {
+  "id": "1.10",
+  "key": "A",
+  "title": "X có kích thước m × n. Nếu mỗi hàng là một quan sát, X biểu diễn gì?",
+  "opts": [
+   "m mẫu, n đặc trưng",
+   "n mẫu, m đặc trưng",
+   "m đặc trưng, n nhãn",
+   "m lớp, n mẫu"
+  ],
+  "answer": "Theo quy ước mẫu nằm trên hàng, ma trận m × n có m mẫu và n đặc trưng mỗi mẫu.",
+  "detail": "X có kích thước 100 × 4 biểu diễn 100 quan sát, mỗi quan sát gồm 4 giá trị theo quy ước của đề. Nếu tài liệu xếp mẫu theo cột thì cần chuyển vị trước khi áp dụng công thức tương ứng."
+ },
+ {
+  "id": "1.11",
+  "key": "B",
+  "title": "Khi nào mô hình bị quá khớp?",
+  "opts": [
+   "Quá đơn giản để học quy luật",
+   "Học cả nhiễu và dự đoán kém trên mẫu mới",
+   "Không học được gì vì ít mẫu",
+   "Phân kỳ do tốc độ học lớn"
+  ],
+  "answer": "Overfitting xảy ra khi mô hình học cả nhiễu của tập train, làm dự đoán dữ liệu mới kém.",
+  "detail": "Ví dụ, cây rất sâu phân loại đúng 100% dữ liệu học nhưng chỉ đúng 70% trên tập mới cùng phân phối. Các nhánh theo ngoại lệ có thể giúp giảm lỗi học nhưng khó lặp lại trên mẫu mới."
+ },
+ {
+  "id": "1.12",
+  "key": "C",
+  "title": "Thuật toán nào học có giám sát?",
+  "opts": [
+   "K-means",
+   "PCA",
+   "Cây quyết định",
+   "DBSCAN"
+  ],
+  "answer": "Cây quyết định học từ nhãn để phân loại hoặc hồi quy. K-means, PCA và DBSCAN thường là phương pháp không giám sát.",
+  "detail": "Khi phân lớp, cây xét nhãn để tính Gini hoặc entropy của từng cách chia. K-means và DBSCAN dựa vào cấu trúc điểm, còn PCA tìm hướng có phương sai lớn."
+ },
+ {
+  "id": "1.13",
+  "key": "B",
+  "title": "Khi nào học bán giám sát phù hợp nhất?",
+  "opts": [
+   "Mọi mẫu có nhãn",
+   "Ít mẫu có nhãn, nhiều mẫu chưa có nhãn",
+   "Hoàn toàn không có nhãn",
+   "Học qua thử sai với môi trường"
+  ],
+  "answer": "Học bán giám sát hữu ích khi chỉ một phần dữ liệu có nhãn và phần còn lại chưa có nhãn.",
+  "detail": "Chẳng hạn có 100 ảnh đã gắn nhãn và 9.900 ảnh chưa gắn nhãn. Ta có thể dùng nhóm đầu để học phân lớp và nhóm sau để khai thác sự tương đồng giữa các ảnh."
+ },
+ {
+  "id": "1.14",
+  "key": "C",
+  "title": "Tích vô hướng có xu hướng lớn và dương khi hai vector thế nào?",
+  "opts": [
+   "Ngược hướng",
+   "Vuông góc",
+   "Cùng hướng và độ dài lớn",
+   "Một vector bằng 0"
+  ],
+  "answer": "Tích vô hướng bằng ||u|| ||v|| cos θ, lớn khi hai vector có độ lớn lớn và cùng hướng, xét các độ lớn và góc tương ứng.",
+  "detail": "a·b = ‖a‖‖b‖cos θ. Với độ dài cố định, góc 0° cho cos θ = 1, góc 90° cho 0 và góc 180° cho −1. Nếu một vector bằng 0 thì tích luôn bằng 0."
+ },
+ {
+  "id": "1.15",
+  "key": "B",
+  "title": "Chuẩn L2 đo gì?",
+  "opts": [
+   "Tổng các phần tử",
+   "Độ dài Euclid",
+   "Phần tử lớn nhất",
+   "Số phần tử khác 0"
+  ],
+  "answer": "Chuẩn L2 là độ dài Euclid, ||x||₂ = √Σxⱼ².",
+  "detail": "Với x = (3,4), L2 = √(3²+4²) = 5. Tổng trị tuyệt đối là chuẩn L1 bằng 7, còn số phần tử khác 0 bằng 2."
+ },
+ {
+  "id": "1.16",
+  "key": "C",
+  "title": "Trong lọc thư rác, P(“mua” ∣ Spam) nghĩa là gì?",
+  "opts": [
+   "Xác suất thư là spam",
+   "Xác suất có từ “mua” trong thư bất kỳ",
+   "Xác suất có từ “mua” khi thư là spam",
+   "Xác suất thư là spam khi có từ “mua”"
+  ],
+  "answer": "P(“mua” | Spam) là xác suất từ “mua” xuất hiện khi đã biết email thuộc lớp Spam. Thứ tự điều kiện quyết định ý nghĩa.",
+  "detail": "Chỉ xét 100 thư đã biết là spam. Nếu 30 thư chứa “mua”, ước lượng là 30/100. Đổi thành P(Spam | “mua”) thì mẫu số phải là số thư chứa “mua” ở tất cả các lớp."
+ },
+ {
+  "id": "1.17",
+  "key": "C",
+  "title": "Hoạt động nào không điển hình cho học máy?",
+  "opts": [
+   "Nhận diện khuôn mặt",
+   "Dịch tự động",
+   "Tra từ điển thủ công để dịch",
+   "Phát hiện gian lận"
+  ],
+  "answer": "Tra từ điển thủ công là quy trình do con người thực hiện, không đòi hỏi mô hình học từ dữ liệu.",
+  "detail": "Người tra từ điển thủ công tự áp dụng quy tắc tra cứu. Ngược lại, hệ dịch tự động có thể học quan hệ giữa câu nguồn và câu đích từ nhiều cặp bản dịch."
+ },
+ {
+  "id": "1.18",
+  "key": "B",
+  "title": "Tốc độ học quá lớn có thể gây điều gì?",
+  "opts": [
+   "Loss giảm đều",
+   "Loss dao động mạnh hoặc phân kỳ",
+   "Tự điều chỉnh tốc độ",
+   "Luôn thiếu khớp"
+  ],
+  "answer": "Bước cập nhật quá lớn có thể vượt qua vùng cực tiểu, khiến loss dao động hoặc phân kỳ.",
+  "detail": "Với L(w) = w², cập nhật cho w mới = (1−2η)w. Nếu η = 1,2, mỗi bước đổi dấu và độ lớn tăng 1,4 lần, nên loss tăng dần."
+ },
+ {
+  "id": "1.19",
+  "key": "B",
+  "title": "Mục tiêu chính của giảm chiều là gì?",
+  "opts": [
+   "Tăng số đặc trưng",
+   "Giữ thông tin quan trọng trong ít chiều hơn",
+   "Gom cụm",
+   "Đổi hồi quy thành phân lớp"
+  ],
+  "answer": "Giảm chiều nhằm giữ nhiều thông tin quan trọng trong biểu diễn ít chiều hơn, có thể giảm nhiễu.",
+  "detail": "Nếu hai đặc trưng gần như trùng nhau, có thể dùng một hướng chung để giữ phần lớn biến thiên. Giảm quá nhiều chiều có thể làm mất tín hiệu hữu ích, nên cần đánh giá trên nhiệm vụ cuối."
+ },
+ {
+  "id": "1.20",
+  "key": "C",
+  "title": "Naive Bayes dựa vào giả định nào?",
+  "opts": [
+   "Các đặc trưng luôn phụ thuộc nhau",
+   "Không thể dùng cho văn bản",
+   "Các đặc trưng độc lập có điều kiện khi biết lớp",
+   "Học không giám sát"
+  ],
+  "answer": "Naive Bayes dựa trên định lý Bayes và giả định các đặc trưng độc lập có điều kiện theo lớp.",
+  "detail": "Khi đã biết lớp c, mô hình xấp xỉ P(x₁,x₂|c) bằng P(x₁|c)P(x₂|c). Việc này giúp ước lượng từng xác suất riêng với ít dữ liệu hơn. Hai từ vẫn có thể tương quan khi xét chung mọi lớp."
+ },
+ {
+  "id": "2.1",
+  "key": "B",
+  "title": "Hồi quy tuyến tính thường dự đoán gì?",
+  "opts": [
+   "Nhãn lớp",
+   "Giá trị liên tục",
+   "Số mẫu cần loại",
+   "Số chiều cần tăng"
+  ],
+  "answer": "Linear Regression dự đoán một giá trị liên tục từ các đặc trưng.",
+  "detail": "Dự đoán số giờ học từ lịch sử hoạt động là hồi quy. Nếu chỉ cần biết sinh viên có học quá 2 giờ hay không, mục tiêu lúc đó là nhãn nhị phân."
+ },
+ {
+  "id": "2.2",
+  "key": "B",
+  "title": "Phương trình hồi quy tuyến tính đơn theo x là gì?",
+  "opts": [
+   "y = wx² + b",
+   "y = wx + b",
+   "y = ln(x + b)",
+   "y = exp(wx)"
+  ],
+  "answer": "Hồi quy tuyến tính đơn có dạng ŷ = wx + b.",
+  "detail": "Thử w = 2 và b = 3. Khi x tăng từ 1 lên 2, dự đoán tăng từ 5 lên 7. Mức tăng cố định cho mỗi đơn vị x là đặc trưng của đường thẳng."
+ },
+ {
+  "id": "2.3",
+  "key": "B",
+  "title": "Trong hồi quy tuyến tính, w là gì?",
+  "opts": [
+   "Sai số",
+   "Trọng số của đặc trưng",
+   "Số mẫu",
+   "Đầu ra"
+  ],
+  "answer": "w là trọng số, cho biết mức thay đổi của dự đoán khi đặc trưng tăng một đơn vị và các yếu tố khác giữ nguyên.",
+  "detail": "Nếu giá tính bằng triệu đồng và hệ số diện tích bằng 20, thêm 1 m² làm giá dự đoán tăng 20 triệu khi các đặc trưng khác giữ nguyên. Hệ số mô tả quan hệ mô hình học được, chưa chứng minh nhân quả."
+ },
+ {
+  "id": "2.4",
+  "key": "C",
+  "title": "Trong y = wx + b, b được gọi là gì?",
+  "opts": [
+   "Trọng số của x",
+   "Tốc độ học",
+   "Bias hay hệ số chặn",
+   "Hàm mất mát"
+  ],
+  "answer": "b là bias hay intercept, dịch chuyển đường hồi quy.",
+  "detail": "Thay x = 0 vào phương trình được dự đoán bằng b. Thay đổi b làm đường thẳng dịch lên hoặc xuống, độ dốc w giữ nguyên."
+ },
+ {
+  "id": "2.5",
+  "key": "B",
+  "title": "Loss phổ biến của Linear Regression là gì?",
+  "opts": [
+   "Cross-entropy",
+   "MSE",
+   "Accuracy",
+   "Hinge loss"
+  ],
+  "answer": "MSE là trung bình bình phương chênh lệch giữa giá trị thực và dự đoán.",
+  "detail": "Lấy từng dự đoán trừ giá trị thật, bình phương rồi lấy trung bình. Với sai số 1 và 3, MSE = 5. RMSE = √5 có cùng đơn vị với biến mục tiêu."
+ },
+ {
+  "id": "2.6",
+  "key": "A",
+  "title": "Huấn luyện hồi quy bình phương tối thiểu nhằm làm gì?",
+  "opts": [
+   "Tối thiểu MSE",
+   "Tối đa MSE",
+   "Tăng số đặc trưng",
+   "Giảm kích thước dữ liệu"
+  ],
+  "answer": "Huấn luyện bằng MSE tìm tham số làm MSE nhỏ nhất trên tập train.",
+  "detail": "Dữ liệu đã được cố định, còn w và b thay đổi. Giữa hai bộ hệ số có MSE lần lượt bằng 4 và 1 trên cùng tập học, bình phương tối thiểu ưu tiên bộ thứ hai."
+ },
+ {
+  "id": "2.7",
+  "key": "A",
+  "title": "Training error là gì?",
+  "opts": [
+   "Lỗi trên tập huấn luyện",
+   "Lỗi trên tập test",
+   "Lỗi trên validation",
+   "Lỗi trên toàn bộ dữ liệu"
+  ],
+  "answer": "Training error là sai số đo trên tập đã dùng để huấn luyện.",
+  "detail": "Sau khi học, cho mô hình dự đoán lại các mẫu đã dùng để khớp hệ số. Lỗi này cho biết mức khớp với dữ liệu đã thấy và có thể lạc quan khi dự đoán mẫu mới."
+ },
+ {
+  "id": "2.8",
+  "key": "C",
+  "title": "Test error được tính trên tập nào?",
+  "opts": [
+   "Train",
+   "Validation",
+   "Test",
+   "Toàn bộ dữ liệu"
+  ],
+  "answer": "Test error được tính trên tập test dành cho đánh giá cuối cùng.",
+  "detail": "Chỉ đánh giá sau khi đã chốt cấu hình. Nếu liên tục xem điểm test để chọn bậc đa thức, thông tin từ test đã tác động tới lựa chọn và kết quả có thể quá lạc quan."
+ },
+ {
+  "id": "2.9",
+  "key": "B",
+  "title": "Dấu hiệu điển hình của overfitting là gì?",
+  "opts": [
+   "Train cao, test thấp",
+   "Train thấp, test cao",
+   "Cả hai lỗi cao",
+   "Cả hai lỗi thấp"
+  ],
+  "answer": "Lỗi train thấp nhưng lỗi test cao là dấu hiệu điển hình của overfitting.",
+  "detail": "Đa thức bậc cao có thể đi qua mọi điểm train nhưng uốn mạnh giữa chúng. Khi lỗi validation tăng trong khi lỗi train giảm, có thể hạ bậc hoặc tăng regularization."
+ },
+ {
+  "id": "2.10",
+  "key": "B",
+  "title": "Dấu hiệu điển hình của underfitting là gì?",
+  "opts": [
+   "Train thấp, test cao",
+   "Cả hai lỗi cao",
+   "Cả hai lỗi thấp",
+   "Train cao, test thấp"
+  ],
+  "answer": "Underfitting thường làm cả lỗi train và lỗi trên dữ liệu mới đều cao.",
+  "detail": "Ví dụ, dùng một đường thẳng để mô tả dữ liệu hình chữ U thường gây lỗi cao ngay trên tập học. Thêm đặc trưng x² giúp mô hình mô tả độ cong."
+ },
+ {
+  "id": "2.11",
+  "key": "D",
+  "title": "Tăng độ phức tạp mô hình thường khiến lỗi train thay đổi ra sao?",
+  "opts": [
+   "Không đổi",
+   "Dao động ngẫu nhiên",
+   "Tăng",
+   "Giảm"
+  ],
+  "answer": "Với các mô hình lồng nhau và tối ưu cùng loss, tăng độ phức tạp thường làm lỗi train tối ưu giảm hoặc giữ nguyên.",
+  "detail": "Đa thức bậc 3 có thể tái tạo mọi đa thức bậc 2 bằng cách đặt hệ số bậc 3 bằng 0. Nếu tối ưu cùng một lỗi đến nghiệm tốt nhất, lỗi train không tăng. Lỗi validation vẫn có thể tăng."
+ },
+ {
+  "id": "2.12",
+  "key": "D",
+  "title": "Validation dùng để làm gì?",
+  "opts": [
+   "Giảm số biến",
+   "Chuẩn hóa dữ liệu",
+   "Tăng số mẫu",
+   "Đánh giá khả năng tổng quát để chọn mô hình"
+  ],
+  "answer": "Validation dùng đánh giá khả năng tổng quát hóa trong quá trình chọn mô hình và siêu tham số.",
+  "detail": "Huấn luyện nhiều bậc đa thức trên cùng tập train rồi so sánh lỗi trên validation. Tập này mô phỏng dữ liệu mới trong quá trình chọn cấu hình."
+ },
+ {
+  "id": "2.13",
+  "key": "C",
+  "title": "Sau khi để riêng test, thường tách validation từ đâu?",
+  "opts": [
+   "Test",
+   "Toàn bộ dữ liệu kể cả test",
+   "Tập huấn luyện ban đầu",
+   "Chỉ từ dữ liệu mới"
+  ],
+  "answer": "Thường tách validation từ dữ liệu dành cho huấn luyện và lựa chọn mô hình. Test được giữ riêng.",
+  "detail": "Sau khi dành 200 trong 1.000 mẫu làm test, có thể tách 160 trong 800 mẫu còn lại để validation. Khi đó 640 mẫu được dùng trực tiếp để học hệ số."
+ },
+ {
+  "id": "2.14",
+  "key": "C",
+  "title": "Khi so sánh theo sai số, nên ưu tiên mô hình nào?",
+  "opts": [
+   "Validation error lớn nhất",
+   "Training error lớn nhất",
+   "Validation error nhỏ nhất",
+   "Test error lớn nhất"
+  ],
+  "answer": "Lỗi validation thấp nhất trong các phương án đang xét là tiêu chí chọn mô hình thường dùng.",
+  "detail": "Nếu cùng đo MSE và ba mô hình đạt 8, 5, 7 trên validation thì chọn mô hình thứ hai. Sau khi chọn có thể học lại trên train gộp validation rồi đánh giá test."
+ },
+ {
+  "id": "2.15",
+  "key": "C",
+  "title": "K-fold chia dữ liệu thành mấy phần?",
+  "opts": [
+   "Luôn 2",
+   "Luôn 3",
+   "K phần gần bằng nhau",
+   "Luôn N phần"
+  ],
+  "answer": "K-fold chia dữ liệu thành K phần gần bằng nhau.",
+  "detail": "Với 100 mẫu và K = 5, mỗi phần có 20 mẫu. Nếu N không chia hết cho K thì các phần thường chênh nhau tối đa một mẫu."
+ },
+ {
+  "id": "2.16",
+  "key": "B",
+  "title": "Mỗi lượt K-fold để chọn mô hình sử dụng dữ liệu thế nào?",
+  "opts": [
+   "Train trên mọi fold",
+   "Một fold validation, các fold khác để train",
+   "Một fold làm test cuối cùng cố định",
+   "Không dùng validation"
+  ],
+  "answer": "Mỗi lượt dùng một fold để validation, các fold còn lại để train.",
+  "detail": "Với 5 fold, vòng đầu giữ phần 1 để đánh giá và học trên phần 2 đến 5. Đổi lần lượt phần giữ lại để mỗi mẫu được đánh giá đúng một lần trong một lượt K-fold."
+ },
+ {
+  "id": "2.17",
+  "key": "B",
+  "title": "Cross-validation đặc biệt hữu ích khi nào?",
+  "opts": [
+   "Dữ liệu rất lớn",
+   "Ít dữ liệu",
+   "Không có nhiễu",
+   "Chỉ có một biến"
+  ],
+  "answer": "Cross-validation hữu ích khi dữ liệu ít vì mỗi mẫu có thể tham gia cả huấn luyện lẫn đánh giá ở các lượt khác nhau.",
+  "detail": "Một nhóm validation nhỏ có thể vô tình chứa toàn mẫu khó. Lấy trung bình qua nhiều fold giúp bớt phụ thuộc một lần chia, đổi lại mỗi cấu hình cần huấn luyện K lần."
+ },
+ {
+  "id": "2.18",
+  "key": "B",
+  "title": "Regularization chủ yếu nhằm làm gì?",
+  "opts": [
+   "Tăng số mẫu",
+   "Hạn chế độ phức tạp mô hình",
+   "Tăng số tham số",
+   "Loại bỏ tập train"
+  ],
+  "answer": "Regularization phạt độ phức tạp của mô hình để hạn chế quá khớp.",
+  "detail": "Trong Ridge, cộng λΣw² khiến hệ số lớn bị phạt mạnh. Hệ số nhỏ hơn có thể làm dự đoán bớt nhạy với nhiễu. Nếu λ quá lớn thì mô hình có thể thiếu khớp."
+ },
+ {
+  "id": "2.19",
+  "key": "D",
+  "title": "Early stopping nên dừng khi nào?",
+  "opts": [
+   "Test error giảm",
+   "Epoch bằng 0",
+   "Train error vừa tăng",
+   "Validation error có xu hướng tăng"
+  ],
+  "answer": "Early stopping dừng khi validation error không còn cải thiện hoặc có xu hướng tăng, thường có thêm khoảng chờ.",
+  "detail": "Nếu lỗi validation lần lượt là 0,5 → 0,3 → 0,32 → 0,36, mốc tốt nhất là vòng 2. Có thể chờ thêm vài vòng trước khi dừng rồi khôi phục trọng số ở mốc tốt nhất."
+ },
+ {
+  "id": "2.20",
+  "key": "C",
+  "title": "Mục tiêu của regularized loss là gì?",
+  "opts": [
+   "Chỉ giảm lỗi train",
+   "Chỉ giảm phần phạt",
+   "Tối thiểu tổng loss và phần phạt có trọng số",
+   "Tăng số đặc trưng"
+  ],
+  "answer": "Hàm mục tiêu gồm loss và hình phạt λR(w). Tối ưu cân bằng hai thành phần.",
+  "detail": "Ví dụ λ = 0,1. Mô hình A có loss 1 và mức phạt R = 10 nên tổng là 2. Mô hình B có loss 1,2 và R = 2 nên tổng là 1,4. B được ưu tiên dù lỗi train cao hơn."
+ },
+ {
+  "id": "3.1",
+  "key": "B",
+  "title": "Gradient Descent chủ yếu dùng để làm gì?",
+  "opts": [
+   "Giảm chiều",
+   "Tìm cực tiểu của hàm mục tiêu",
+   "Phân cụm",
+   "Trực quan hóa"
+  ],
+  "answer": "Gradient Descent lặp cập nhật để giảm hàm mục tiêu.",
+  "detail": "Trong hồi quy, ta cần tìm bộ hệ số làm MSE nhỏ. Gradient Descent bắt đầu từ một bộ hệ số rồi cải thiện dần, nên cũng dùng được cho nhiều hàm mục tiêu khác có gradient."
+ },
+ {
+  "id": "3.2",
+  "key": "C",
+  "title": "Learning rate điều khiển gì?",
+  "opts": [
+   "Số mẫu",
+   "Số vòng lặp",
+   "Kích thước bước cập nhật",
+   "Độ chính xác"
+  ],
+  "answer": "Learning rate η điều khiển kích thước bước cập nhật.",
+  "detail": "Độ dài bước bằng η nhân độ lớn gradient. Nếu cùng gradient bằng 5 thì η = 0,01 cho bước 0,05 còn η = 0,1 cho bước 0,5."
+ },
+ {
+  "id": "3.3",
+  "key": "C",
+  "title": "Công thức Gradient Descent nào đúng?",
+  "opts": [
+   "w ← w + η∇L(w)",
+   "w ← η∇L(w)",
+   "w ← w − η∇L(w)",
+   "w ← ∇L(w)"
+  ],
+  "answer": "Quy tắc là w ← w − η∇L(w), đi theo hướng ngược gradient.",
+  "detail": "Gradient hướng về phía hàm tăng nhanh nhất tại điểm hiện tại. Khi w = 3, gradient = 6 và η = 0,1, bước mới là 3 − 0,6 = 2,4. Dấu cộng sẽ đi theo hướng tăng."
+ },
+ {
+  "id": "3.4",
+  "key": "A",
+  "title": "Điều kiện dừng thường dùng của GD là gì?",
+  "opts": [
+   "Gradient xấp xỉ 0",
+   "Hết dữ liệu",
+   "Sai số bằng 1",
+   "Tốc độ học bằng 0"
+  ],
+  "answer": "Gradient có chuẩn gần 0 là một điều kiện dừng thường dùng. Điểm dừng chưa chắc là cực tiểu toàn cục.",
+  "detail": "Khi độ dốc nhỏ, bước cập nhật cũng thường nhỏ. Tuy nhiên, f(x) = x³ có đạo hàm 0 tại x = 0 mà vẫn tăng qua điểm ấy. Vì vậy điều kiện dừng chưa chứng minh đã đạt cực tiểu."
+ },
+ {
+  "id": "3.5",
+  "key": "B",
+  "title": "Tốc độ học dương quá nhỏ thường gây gì?",
+  "opts": [
+   "Phân kỳ",
+   "Hội tụ chậm",
+   "Không cập nhật bao giờ",
+   "Luôn đạt tối ưu toàn cục"
+  ],
+  "answer": "Learning rate quá nhỏ làm mỗi bước tiến ít, nên hội tụ chậm.",
+  "detail": "Với gradient bằng 2 và η = 0,0001, tham số chỉ thay đổi 0,0002 mỗi bước. Thuật toán vẫn cập nhật nhưng cần nhiều bước để di chuyển đáng kể."
+ },
+ {
+  "id": "3.6",
+  "key": "C",
+  "title": "Tốc độ học quá lớn có thể gây gì?",
+  "opts": [
+   "Chỉ hội tụ chậm",
+   "Không ảnh hưởng",
+   "Dao động và vượt điểm tối ưu",
+   "Gradient luôn bằng 0"
+  ],
+  "answer": "Learning rate quá lớn có thể gây dao động hoặc vượt qua điểm tối ưu.",
+  "detail": "Với f(x) = x² và η = 1, bắt đầu ở 2 sẽ lần lượt đến −2 rồi 2. Hàm giữ giá trị 4 dù cực tiểu là 0. Nếu tăng η thêm, độ lớn có thể tăng dần."
+ },
+ {
+  "id": "3.7",
+  "key": "C",
+  "title": "Mỗi lần cập nhật Batch GD dùng gì?",
+  "opts": [
+   "Một mẫu",
+   "Một nhóm nhỏ",
+   "Toàn bộ tập train",
+   "Chỉ tập test"
+  ],
+  "answer": "Batch GD dùng toàn bộ tập huấn luyện để tính gradient mỗi lần cập nhật.",
+  "detail": "Với 1.000 mẫu, cộng gradient của cả 1.000 mẫu rồi lấy trung bình trước khi đổi trọng số. Một epoch của Batch GD vì thế chỉ có một lần cập nhật."
+ },
+ {
+  "id": "3.8",
+  "key": "C",
+  "title": "Chi phí một bước Batch GD theo N khi số chiều cố định là gì?",
+  "opts": [
+   "O(1)",
+   "O(log N)",
+   "O(N)",
+   "O(N²)"
+  ],
+  "answer": "Với số đặc trưng cố định, tính gradient trên N mẫu có chi phí O(N) mỗi bước. Nếu có d đặc trưng và phép tính tuyến tính, chi phí thường là O(Nd).",
+  "detail": "Mỗi bước phải đọc N mẫu. Với hồi quy tuyến tính có d đặc trưng, tính tích vô hướng rồi tích lũy gradient mất O(d) cho một mẫu. Nhân với N được O(Nd), rút gọn khi d cố định."
+ },
+ {
+  "id": "3.9",
+  "key": "B",
+  "title": "SGD thuần cập nhật từ đâu?",
+  "opts": [
+   "Toàn bộ tập",
+   "Một mẫu ngẫu nhiên",
+   "Một mini-batch nhiều mẫu",
+   "Tập test"
+  ],
+  "answer": "SGD dùng một mẫu được chọn để ước lượng gradient mỗi bước.",
+  "detail": "Sau khi xáo trộn dữ liệu, thuật toán có thể đọc một mẫu, tính gradient rồi cập nhật ngay. Gradient của mẫu có thể lệch hướng so với gradient trung bình nên đường đi thường dao động."
+ },
+ {
+  "id": "3.10",
+  "key": "B",
+  "title": "Ưu điểm chính của SGD là gì?",
+  "opts": [
+   "Luôn đạt tối ưu toàn cục",
+   "Chi phí mỗi cập nhật thấp",
+   "Không cần tốc độ học",
+   "Không phụ thuộc dữ liệu"
+  ],
+  "answer": "Mỗi lần SGD chỉ xử lý một mẫu nên chi phí cập nhật thấp, dù gradient có thể nhiễu.",
+  "detail": "Khi N rất lớn, xử lý một mẫu giúp có bước cập nhật sớm và ít tốn bộ nhớ. Tốc độ một bước cao chưa bảo đảm số bước để đạt cùng độ chính xác ít hơn."
+ },
+ {
+  "id": "3.11",
+  "key": "C",
+  "title": "Mini-batch GD kết hợp ưu điểm của hai phương pháp nào?",
+  "opts": [
+   "KNN và SVM",
+   "SGD và cây quyết định",
+   "Batch GD và SGD",
+   "PCA và K-means"
+  ],
+  "answer": "Mini-batch dùng nhóm mẫu, kết hợp tính hiệu quả của Batch GD với các cập nhật thường xuyên của SGD.",
+  "detail": "Trung bình trên 32 mẫu thường bớt nhiễu so với một mẫu và cho phép tính song song bằng ma trận. Ta vẫn cập nhật nhiều lần trong một epoch khi N lớn hơn 32."
+ },
+ {
+  "id": "3.12",
+  "key": "C",
+  "title": "Ai đề xuất Perceptron?",
+  "opts": [
+   "Geoffrey Hinton",
+   "Yann LeCun",
+   "Frank Rosenblatt",
+   "Andrew Ng"
+  ],
+  "answer": "Perceptron được đề xuất bởi Frank Rosenblatt.",
+  "detail": "Điểm cần nhớ về đóng góp của Rosenblatt là quy tắc học trọng số từ lỗi phân lớp. Nơ-ron cộng các đầu vào có trọng số rồi dùng ngưỡng để ra quyết định."
+ },
+ {
+  "id": "3.13",
+  "key": "B",
+  "title": "Perceptron cơ bản được thiết kế cho bài toán nào?",
+  "opts": [
+   "Hồi quy tuyến tính",
+   "Phân lớp nhị phân",
+   "Phân cụm",
+   "Giảm chiều"
+  ],
+  "answer": "Perceptron cơ bản là bộ phân loại tuyến tính nhị phân.",
+  "detail": "Một điểm số có hai phía dương và âm nên có thể mã hóa hai nhãn +1 và −1. Trong không gian hai chiều, biên là một đường thẳng. Ví dụ XOR cần biểu diễn phức tạp hơn."
+ },
+ {
+  "id": "3.14",
+  "key": "B",
+  "title": "Perceptron xác định nhãn dựa vào gì khi đã gộp bias?",
+  "opts": [
+   "Khoảng cách Euclid",
+   "Dấu của wᵀx",
+   "Giá trị trung bình",
+   "Hàm sigmoid"
+  ],
+  "answer": "Nhãn được quyết định theo dấu của wᵀx, có thể gộp bias vào vector đầu vào.",
+  "detail": "Với w = (2,−1), x = (3,4) và b = 0, điểm số bằng 2×3 − 4 = 2. Dấu dương cho lớp +1. Khi điểm nằm đúng biên cần quy ước xử lý trường hợp bằng 0."
+ },
+ {
+  "id": "3.15",
+  "key": "D",
+  "title": "Khi phân sai với η = 1, Perceptron cập nhật thế nào?",
+  "opts": [
+   "w ← w − yx",
+   "w ← −yx",
+   "w ← w + x",
+   "w ← w + yx"
+  ],
+  "answer": "Khi phân loại sai với y ∈ {−1,+1}, cập nhật w ← w + yx nếu lấy learning rate bằng 1.",
+  "detail": "Nếu y = +1 thì cộng x làm điểm số của chính mẫu tăng. Nếu y = −1 thì trừ x làm điểm số giảm. Với η dương, tích y(wᵀx) tăng thêm η‖x‖² khi đã gộp bias."
+ },
+ {
+  "id": "3.16",
+  "key": "A",
+  "title": "Điều kiện bảo đảm hội tụ của PLA là gì?",
+  "opts": [
+   "Dữ liệu phân tách tuyến tính",
+   "Cân bằng lớp",
+   "Dữ liệu đã chuẩn hóa",
+   "Tốc độ học nhỏ"
+  ],
+  "answer": "Định lý hội tụ Perceptron áp dụng cho dữ liệu phân tách tuyến tính dưới các điều kiện chuẩn.",
+  "detail": "Cần có một siêu phẳng tách đúng tất cả mẫu trong tập hữu hạn. Nếu hai mẫu trùng đặc trưng nhưng trái nhãn thì không đường biên nào phân đúng cả hai, nên thuật toán có thể sửa qua sửa lại."
+ },
+ {
+  "id": "3.17",
+  "key": "B",
+  "title": "Precision được tính thế nào?",
+  "opts": [
+   "TP/(TP+FN)",
+   "TP/(TP+FP)",
+   "(TP+TN)/N",
+   "TN/(TN+FP)"
+  ],
+  "answer": "Precision = TP/(TP + FP), là tỷ lệ dự đoán dương đúng trong tất cả dự đoán dương.",
+  "detail": "Nếu mô hình báo 10 thư rác và 8 thư thực sự là rác, TP = 8, FP = 2 nên precision = 80%. Các thư rác bị bỏ sót thuộc FN và đi vào mẫu số của recall."
+ },
+ {
+  "id": "3.18",
+  "key": "A",
+  "title": "F1 là gì?",
+  "opts": [
+   "Trung bình điều hòa của precision và recall",
+   "Trung bình nhân",
+   "Trung bình cộng",
+   "Sai số trung bình"
+  ],
+  "answer": "F1 là trung bình điều hòa của precision và recall.",
+  "detail": "F1 = 2PR/(P+R). Khi precision = 1 và recall = 0,25 thì F1 = 0,4, thấp hơn trung bình cộng 0,625. Điểm thấp ở một trong hai chỉ số kéo F1 xuống rõ rệt."
+ },
+ {
+  "id": "3.19",
+  "key": "D",
+  "title": "Với 50.000 mẫu cần học trực tuyến, chọn cách nào?",
+  "opts": [
+   "Batch GD",
+   "Perceptron với η = 0",
+   "Giải phương trình đạo hàm bằng 0",
+   "SGD"
+  ],
+  "answer": "SGD có thể cập nhật theo từng mẫu mới, phù hợp với học trực tuyến.",
+  "detail": "Khi một giao dịch mới có nhãn, SGD dùng ngay giao dịch đó để điều chỉnh trọng số. Batch GD phải tính trên toàn tập trước mỗi bước, gây độ trễ lớn hơn."
+ },
+ {
+  "id": "3.20",
+  "key": "D",
+  "title": "Có 1.000 mẫu và batch size 50. Một epoch cập nhật bao nhiêu lần?",
+  "opts": [
+   "50",
+   "1.000",
+   "500",
+   "20"
+  ],
+  "answer": "Một epoch có 1000/50 = 20 mini-batch, tương ứng 20 lần cập nhật.",
+  "detail": "Mỗi nhóm tạo đúng một lần cập nhật. Nếu có 1.010 mẫu và vẫn dùng nhóm cuối gồm 10 mẫu, số lần cập nhật sẽ là 21. Đây là lý do thường dùng phép chia làm tròn lên."
+ },
+ {
+  "id": "4.1",
+  "key": "B",
+  "title": "Trong nơ-ron nhân tạo, x₁, x₂,… là gì?",
+  "opts": [
+   "Trọng số",
+   "Đầu vào",
+   "Bias",
+   "Đầu ra"
+  ],
+  "answer": "x₁, x₂, …, xₘ là các giá trị đầu vào.",
+  "detail": "Trong z = w₁x₁ + w₂x₂ + b, x₁ và x₂ thay đổi theo mẫu. Ví dụ mỗi căn nhà có diện tích và số phòng riêng, còn trọng số đã học được dùng chung cho các căn."
+ },
+ {
+  "id": "4.2",
+  "key": "C",
+  "title": "Ký hiệu wᵢ biểu diễn gì?",
+  "opts": [
+   "Đầu vào",
+   "Sai số",
+   "Trọng số kết nối",
+   "Đầu ra"
+  ],
+  "answer": "wᵢ là trọng số kết nối, quyết định mức đóng góp của đầu vào tương ứng.",
+  "detail": "Nếu x = 3 và w = −2 thì đóng góp vào tổng trước kích hoạt là −6. Dấu cho biết hướng tác động và độ lớn quyết định mức đóng góp với cùng đầu vào."
+ },
+ {
+  "id": "4.3",
+  "key": "B",
+  "title": "Bias trong mạng nơ-ron có tác dụng gì?",
+  "opts": [
+   "Tăng số mẫu",
+   "Dịch ngưỡng kích hoạt",
+   "Giảm số nơ-ron",
+   "Chuẩn hóa dữ liệu"
+  ],
+  "answer": "Bias dịch chuyển giá trị trước kích hoạt, giúp nơ-ron điều chỉnh ngưỡng đáp ứng.",
+  "detail": "Với ReLU(2x−4), nơ-ron bắt đầu cho đầu ra dương khi x &gt; 2. Nếu bỏ bias thì ngưỡng là 0. Bias cho phép học vị trí ngưỡng phù hợp với dữ liệu."
+ },
+ {
+  "id": "4.4",
+  "key": "C",
+  "title": "Tầng nào trực tiếp nhận dữ liệu bên ngoài?",
+  "opts": [
+   "Hidden Layer",
+   "Output Layer",
+   "Input Layer",
+   "Activation Layer"
+  ],
+  "answer": "Input Layer nhận dữ liệu từ bên ngoài.",
+  "detail": "Một ảnh xám 28 × 28 được trải phẳng thành 784 số có thể đi vào 784 vị trí đầu vào. Các tầng sau nhận kết quả biến đổi từ tầng trước."
+ },
+ {
+  "id": "4.5",
+  "key": "C",
+  "title": "Tầng nào tạo dự đoán cuối cùng?",
+  "opts": [
+   "Input Layer",
+   "Hidden Layer",
+   "Output Layer",
+   "Bias Layer"
+  ],
+  "answer": "Output Layer tạo dự đoán cuối cùng của mạng.",
+  "detail": "Bài toán đỗ hay trượt có thể dùng một nơ-ron sigmoid cho xác suất đỗ. Với ba lớp loại trừ nhau, có thể dùng ba đầu ra softmax rồi chọn lớp xác suất lớn nhất."
+ },
+ {
+  "id": "4.6",
+  "key": "A",
+  "title": "Tầng ẩn nằm ở đâu?",
+  "opts": [
+   "Giữa đầu vào và đầu ra",
+   "Ở đầu ra cuối cùng",
+   "Ngay tại đầu vào gốc",
+   "Chỉ chứa bias"
+  ],
+  "answer": "Hidden Layer nằm giữa tầng đầu vào và tầng đầu ra.",
+  "detail": "Trong mạng 4 → 6 → 3 → 1, hai tầng có 6 và 3 nơ-ron là tầng ẩn. Chúng nhận tín hiệu từ tầng trước rồi chuyển kết quả tới tầng sau."
+ },
+ {
+  "id": "4.7",
+  "key": "B",
+  "title": "Vì sao gọi là tầng ẩn?",
+  "opts": [
+   "Không có nơ-ron",
+   "Giá trị trung gian không được cho trực tiếp trong cặp dữ liệu vào và ra",
+   "Giá trị luôn bằng 0",
+   "Không tham gia tính toán"
+  ],
+  "answer": "Giá trị của tầng ẩn là biểu diễn trung gian do mạng tính ra, thường không được cung cấp trực tiếp trong dữ liệu.",
+  "detail": "Dữ liệu huấn luyện thường chỉ cho x và nhãn mục tiêu y. Mạng tự tính giá trị trung gian khi lan truyền xuôi. Khi lập trình, ta vẫn có thể đọc các giá trị ấy để phân tích."
+ },
+ {
+  "id": "4.8",
+  "key": "B",
+  "title": "Vai trò chính của tầng ẩn là gì?",
+  "opts": [
+   "Lưu tập train",
+   "Học và trích xuất đặc trưng",
+   "Chỉ chuẩn hóa dữ liệu",
+   "Chỉ phân cụm"
+  ],
+  "answer": "Tầng ẩn học và trích xuất các đặc trưng từ dữ liệu.",
+  "detail": "Mỗi nơ-ron kết hợp nhiều tín hiệu qua trọng số rồi áp dụng hàm kích hoạt. Trong bài toán ảnh, các tầng đầu có thể học cạnh và các tầng sau kết hợp chúng thành hình dạng."
+ },
+ {
+  "id": "4.9",
+  "key": "D",
+  "title": "hidden_layer_sizes=(3,2) nghĩa là gì?",
+  "opts": [
+   "Một tầng ẩn 5 nơ-ron",
+   "Hai tầng đầu ra",
+   "Ba tầng ẩn",
+   "Hai tầng ẩn lần lượt 3 và 2 nơ-ron"
+  ],
+  "answer": "hidden_layer_sizes=(3,2) nghĩa là hai tầng ẩn có lần lượt 3 và 2 nơ-ron.",
+  "detail": "Số phần tử trong bộ cho biết số tầng ẩn. Giá trị từng phần tử là số nơ-ron của tầng tương ứng. Nếu có 4 đầu vào và 1 đầu ra thì mạng là 4 → 3 → 2 → 1."
+ },
+ {
+  "id": "4.10",
+  "key": "A",
+  "title": "Dùng nhiều tầng ẩn có kích hoạt phi tuyến để làm gì?",
+  "opts": [
+   "Học quan hệ phức tạp hơn",
+   "Luôn giảm trọng số",
+   "Loại hết nhiễu",
+   "Giảm số mẫu"
+  ],
+  "answer": "Nhiều tầng với kích hoạt phi tuyến có thể biểu diễn các quan hệ phi tuyến phức tạp hơn.",
+  "detail": "Một tầng có thể tạo ra các đặc trưng đơn giản rồi tầng sau kết hợp chúng thành quy luật phức tạp. Khả năng này cần kích hoạt phi tuyến phù hợp và không bảo đảm điểm test luôn cao hơn."
+ },
+ {
+  "id": "4.11",
+  "key": "D",
+  "title": "Nếu mọi tầng ẩn đều dùng f(x) = x, thêm tầng sẽ thế nào?",
+  "opts": [
+   "Luôn tăng độ chính xác",
+   "Giảm số trọng số",
+   "Loại bỏ overfitting",
+   "Không tăng khả năng biểu diễn phi tuyến"
+  ],
+  "answer": "Hợp thành các phép biến đổi tuyến tính hoặc affine vẫn là affine, nên thêm tầng tuyến tính không tạo khả năng biểu diễn phi tuyến.",
+  "detail": "Thay h = Ax+b vào y = Ch+d được y = (CA)x + (Cb+d). Ta gộp được hai tầng thành một phép affine. Lập luận lặp lại cho bao nhiêu tầng tuyến tính cũng vậy."
+ },
+ {
+  "id": "4.12",
+  "key": "C",
+  "title": "Năm nơ-ron nối đầy đủ với ba đầu vào có mấy trọng số, bỏ qua bias?",
+  "opts": [
+   "5",
+   "10",
+   "15",
+   "20"
+  ],
+  "answer": "Mỗi trong 5 nơ-ron nhận 3 đầu vào, có 5 × 3 = 15 trọng số, chưa tính bias.",
+  "detail": "Mỗi nơ-ron có ba kết nối riêng nên ma trận trọng số có 5 hàng và 3 cột. Nếu đề tính thêm một bias cho mỗi nơ-ron, tổng số tham số sẽ là 15 + 5 = 20."
+ },
+ {
+  "id": "4.13",
+  "key": "B",
+  "title": "Forward propagation thực hiện việc gì?",
+  "opts": [
+   "Tính gradient",
+   "Tính đầu ra từ đầu vào",
+   "Cập nhật trọng số",
+   "Chuẩn hóa dữ liệu"
+  ],
+  "answer": "Forward propagation tính đầu ra từng tầng từ đầu vào đến tầng cuối.",
+  "detail": "Tại từng tầng, tính z = Wa + b rồi a mới = f(z). Đầu ra tầng trước trở thành đầu vào tầng sau. Kết thúc bước này ta đã có dự đoán để so sánh với nhãn."
+ },
+ {
+  "id": "4.14",
+  "key": "A",
+  "title": "Hàm mất mát dùng để làm gì?",
+  "opts": [
+   "Đo sai lệch dự đoán so với thực tế",
+   "Tăng số nơ-ron",
+   "Giảm dữ liệu",
+   "Tạo dữ liệu"
+  ],
+  "answer": "Loss đo mức sai khác giữa dự đoán và giá trị thực.",
+  "detail": "Với J = ½(y−ŷ)² và y = 5, dự đoán 3 cho J = 2, còn dự đoán 4 cho J = 0,5. Mô hình dùng mức mất mát để xác định hướng cải thiện."
+ },
+ {
+  "id": "4.15",
+  "key": "B",
+  "title": "Backpropagation dùng để làm gì?",
+  "opts": [
+   "Tính đầu ra",
+   "Tính gradient của loss theo tham số",
+   "Chuẩn hóa",
+   "Tăng số tầng"
+  ],
+  "answer": "Backpropagation dùng quy tắc dây chuyền để tính gradient của loss theo các tham số.",
+  "detail": "Một trọng số tầng đầu ảnh hưởng loss thông qua các tầng sau. Quy tắc dây chuyền nhân các đạo hàm dọc đường truyền và cộng đóng góp từ nhiều nhánh. Sau đó bộ tối ưu mới cập nhật trọng số."
+ },
+ {
+  "id": "4.16",
+  "key": "C",
+  "title": "Lan truyền ngược đi theo chiều nào?",
+  "opts": [
+   "Đầu vào → đầu ra",
+   "Đầu vào → tầng ẩn",
+   "Đầu ra → phía đầu vào",
+   "Ngẫu nhiên"
+  ],
+  "answer": "Gradient được truyền ngược qua các tầng từ phía đầu ra về phía đầu vào.",
+  "detail": "Ta biết loss thay đổi theo đầu ra cuối ra sao. Từ đó suy ra độ nhạy theo tầng liền trước rồi tiếp tục lùi về đầu mạng. Hướng này ngược với quá trình tính dự đoán."
+ },
+ {
+  "id": "4.17",
+  "key": "A",
+  "title": "Gradient Descent trong huấn luyện mạng dùng để làm gì?",
+  "opts": [
+   "Cập nhật trọng số nhằm giảm loss",
+   "Tăng số mẫu",
+   "Phân cụm",
+   "Chuẩn hóa"
+  ],
+  "answer": "Gradient Descent cập nhật trọng số theo hướng giảm loss.",
+  "detail": "Nếu đạo hàm theo w là −3 và tốc độ học bằng 0,1, bước cập nhật là w − 0,1×(−3) = w + 0,3. Gradient âm có nghĩa tăng nhẹ w giúp giảm loss tại điểm đang xét."
+ },
+ {
+  "id": "4.18",
+  "key": "C",
+  "title": "Mục tiêu tối ưu khi huấn luyện mạng là gì?",
+  "opts": [
+   "Tăng số tầng",
+   "Tăng số trọng số",
+   "Giảm hàm mất mát",
+   "Tăng số mẫu"
+  ],
+  "answer": "Mục tiêu huấn luyện là giảm giá trị hàm mất mát và đạt khả năng dự đoán tốt.",
+  "detail": "Số tầng và số nơ-ron thường được chọn trước. Trong lúc học, trọng số và bias được thay đổi để giảm loss trên train. Cần theo dõi validation để biết kết quả có tốt trên mẫu mới hay không."
+ },
+ {
+  "id": "4.19",
+  "key": "C",
+  "title": "Mạng ReLU không bias có x = [1, 2]ᵀ, W⁽¹⁾ = I₂ và W⁽²⁾ = [1, 1]. Đầu ra bằng bao nhiêu?",
+  "opts": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "answer": "W⁽¹⁾x = [1,2]ᵀ, ReLU giữ nguyên hai số dương. W⁽²⁾a¹ = 1 + 2 = 3. ReLU đầu ra cũng cho 3.",
+  "detail": "Ma trận đơn vị giữ nguyên hai tọa độ. Vì ReLU(t) = max(0,t), cả hai số dương đều đi qua. Tầng cuối nhân hàng [1,1] với cột [1,2] nên được 1×1 + 1×2 = 3. ReLU ở đầu ra vẫn cho 3."
+ },
+ {
+  "id": "4.20",
+  "key": "D",
+  "title": "Mạng ReLU không bias có x = [1, 2]ᵀ, W⁽¹⁾ = I₂, W⁽²⁾ = [1, 1], y = 5 và J = ½(y−ŷ)². Gradient theo W⁽²⁾ bằng gì?",
+  "opts": [
+   "[2, 4]",
+   "[1, 2]",
+   "[−1, −2]",
+   "[−2, −4]"
+  ],
+  "answer": "Dự đoán là 3, y = 5. Với J = ½(y−ŷ)², gradient theo W⁽²⁾ là (3−5)[1,2] = [−2,−4].",
+  "detail": "Giả sử bias bằng 0 như câu trước. Đạo hàm ReLU tại 3 bằng 1. Đạo hàm loss theo dự đoán bằng ŷ−y = −2. Hai đầu vào của tầng cuối là 1 và 2 nên từng đạo hàm bằng −2×1 và −2×2. Dấu âm hợp lý vì cần tăng dự đoán."
+ },
+ {
+  "id": "5.1",
+  "key": "C",
+  "title": "Hai lớp chiếm 70% và 30%. Entropy xấp xỉ bao nhiêu?",
+  "opts": [
+   "0 bit",
+   "1 bit",
+   "0,88 bit",
+   "0,5 bit"
+  ],
+  "answer": "H = −0,7 log₂(0,7) − 0,3 log₂(0,3) ≈ 0,881 bit.",
+  "detail": "Dùng log cơ số 2 vì đề tính theo bit. Hai thành phần lần lượt xấp xỉ 0,3602 và 0,5211, cộng lại được 0,8813. Kết quả nằm giữa 0 của nút thuần và 1 của hai lớp cân bằng."
+ },
+ {
+  "id": "5.2",
+  "key": "BC",
+  "title": "Chọn một phát biểu SAI về Information Gain.",
+  "opts": [
+   "Gain lớn cho thấy phép chia giảm entropy nhiều",
+   "Gain bằng entropy sau chia trừ entropy trước chia",
+   "ID3 chọn thuộc tính có gain nhỏ nhất",
+   "Gain có thể bằng 0"
+  ],
+  "answer": "Gain = entropy trước chia trừ entropy có trọng số sau chia. ID3 chọn gain lớn nhất. B đảo phép trừ, C nói chọn gain nhỏ nhất. Bảng gợi ý chọn B, nhưng đề có hai phương án sai.",
+  "detail": "Nếu entropy cha là 1 và entropy bình quân sau chia là 0,4 thì gain bằng 0,6. B tính ngược thành −0,6. Nếu một thuộc tính khác chỉ giảm 0,2, ID3 chọn mức 0,6, nên C cũng sai."
+ },
+ {
+  "id": "5.3",
+  "key": "A",
+  "title": "Khi nào Gini bằng 0 ở một nút khác rỗng?",
+  "opts": [
+   "Mọi mẫu cùng lớp",
+   "Các lớp phân bố đều",
+   "Số mẫu bằng số lớp",
+   "Không có mẫu"
+  ],
+  "answer": "Gini = 1 − Σp². Khi mọi mẫu thuộc một lớp, p = 1 và Gini = 0.",
+  "detail": "Với phân phối (1,0), ta có 1−1²−0² = 0. Nếu hai lớp đều chiếm một nửa, Gini = 1−0,25−0,25 = 0,5. Càng trộn lớp, độ không thuần nhất càng cao."
+ },
+ {
+  "id": "5.4",
+  "key": "B",
+  "title": "Vì sao cần cắt tỉa cây?",
+  "opts": [
+   "Để tăng tốc huấn luyện trong mọi trường hợp",
+   "Giảm độ phức tạp và hạn chế quá khớp",
+   "Tăng số lá",
+   "Bắt buộc dùng ít thuộc tính hơn"
+  ],
+  "answer": "Cắt tỉa giảm độ phức tạp của cây, giúp hạn chế overfitting và cải thiện tổng quát hóa.",
+  "detail": "Một nhánh chỉ phục vụ một điểm ngoại lệ có thể làm giảm lỗi train nhưng tăng lỗi validation. Thay cả nhánh bằng một lá giúp cây đơn giản hơn. Có thể dùng validation để quyết định giữ hay bỏ."
+ },
+ {
+  "id": "5.5",
+  "key": "C",
+  "title": "Cây hồi quy dùng squared error dự đoán gì ở lá?",
+  "opts": [
+   "Giá trị phổ biến nhất",
+   "Trung vị",
+   "Trung bình cộng",
+   "Giá trị lớn nhất"
+  ],
+  "answer": "Với tiêu chí sai số bình phương, dự đoán tại lá hồi quy là trung bình các giá trị mục tiêu.",
+  "detail": "Giả sử lá chứa các giá trị y và ta phải dự đoán cùng một số a cho cả lá. Đạo hàm của tổng (y−a)² theo a là 2Σ(a−y). Cho bằng 0 thì a bằng trung bình y. Nếu dùng lỗi tuyệt đối, trung vị phù hợp hơn."
+ },
+ {
+  "id": "5.6",
+  "key": "C",
+  "title": "Điểm yếu của cây quyết định thông thường là gì?",
+  "opts": [
+   "Không phân lớp phi tuyến được",
+   "Mọi cây đều không xử lý được dữ liệu thiếu",
+   "Ngoại suy kém ngoài phạm vi huấn luyện",
+   "Không dùng được cho hồi quy"
+  ],
+  "answer": "Cây hồi quy thường dự đoán bằng giá trị đại diện ở lá nên kém khả năng ngoại suy ra ngoài miền đã học.",
+  "detail": "Nếu mọi nhà diện tích trên 100 m² đều đi vào cùng một lá, nhà 120 m² và 300 m² có thể nhận cùng giá dự đoán. Giá trị hằng ở lá không tự kéo dài xu hướng tăng ngoài vùng đã học."
+ },
+ {
+  "id": "5.7",
+  "key": "D",
+  "title": "Phát biểu nào đúng về ID3 gốc?",
+  "opts": [
+   "Luôn tạo cây nhị phân",
+   "Dùng chỉ số Gini",
+   "Xử lý trực tiếp biến liên tục không cần rời rạc hóa",
+   "Chọn Information Gain lớn nhất"
+  ],
+  "answer": "ID3 chọn thuộc tính có Information Gain lớn nhất tại mỗi nút.",
+  "detail": "Với cùng một nút cha, entropy trước chia giống nhau cho mọi thuộc tính. Gain lớn nhất tương ứng với entropy con bình quân nhỏ nhất. Quyết định được đưa ra cục bộ ở từng nút."
+ },
+ {
+  "id": "5.8",
+  "key": "B",
+  "title": "ID3 có nhược điểm nào?",
+  "opts": [
+   "Không thể tạo nhiều nhánh",
+   "Thiên về thuộc tính có nhiều giá trị",
+   "Bắt buộc chuẩn hóa",
+   "Chỉ dùng cho hồi quy"
+  ],
+  "answer": "Information Gain có thể thiên vị thuộc tính có nhiều giá trị vì chúng dễ tạo các nhánh nhỏ, thuần nhất.",
+  "detail": "Mã sinh viên duy nhất có thể chia dữ liệu thành mỗi nhánh một người. Mỗi nhánh thuần nên gain rất lớn, nhưng mã của người mới chưa từng xuất hiện. Đây là ví dụ gain cao mà dự đoán mới kém."
+ },
+ {
+  "id": "5.9",
+  "key": "C",
+  "title": "Phát biểu nào SAI về CART?",
+  "opts": [
+   "Chia nhị phân",
+   "Dùng Gini cho phân lớp",
+   "Không áp dụng cho hồi quy",
+   "Có thể duyệt các ngưỡng sau khi sắp xếp"
+  ],
+  "answer": "CART hỗ trợ cả phân loại và hồi quy. CART thường dùng Gini cho phân loại và sai số bình phương cho hồi quy.",
+  "detail": "Tên đầy đủ là Classification and Regression Trees. Với nhãn lớp, cây có thể dùng Gini. Với mục tiêu liên tục như giá nhà, cây có thể dùng sai số bình phương. Cả hai đều dùng phép chia nhị phân."
+ },
+ {
+  "id": "5.10",
+  "key": "C",
+  "title": "CART hồi quy thường chọn phép chia theo tiêu chí nào?",
+  "opts": [
+   "Information Gain",
+   "Gini",
+   "Giảm phương sai",
+   "Entropy của mục tiêu"
+  ],
+  "answer": "Với cây hồi quy, CART thường chọn phép chia giảm phương sai hoặc tổng bình phương sai số.",
+  "detail": "Lấy phương sai cha trừ trung bình phương sai hai con có trọng số theo số mẫu. Ví dụ phương sai cha 10, hai con bằng nhau về cỡ mẫu có phương sai 2 và 4 thì mức giảm là 10−3 = 7."
+ },
+ {
+  "id": "5.11",
+  "key": "B",
+  "title": "Entropy của tập chỉ chứa một lớp bằng bao nhiêu?",
+  "opts": [
+   "1 bit",
+   "0 bit",
+   "0,5 bit",
+   "Không xác định"
+  ],
+  "answer": "Nút chỉ có một lớp có entropy bằng 0.",
+  "detail": "Khi biết một mẫu thuộc nút đó, ta đã biết chắc nhãn. Phần đóng góp của lớp xác suất 1 bằng 0 và quy ước 0 log₂0 = 0 cho các lớp vắng mặt."
+ },
+ {
+  "id": "5.12",
+  "key": "A",
+  "title": "Khi nào ID3 dừng phân nhánh?",
+  "opts": [
+   "Nút thuần hoặc hết thuộc tính",
+   "Luôn ở độ sâu 3",
+   "Mọi gain đều dương",
+   "Luôn khi còn dưới 100 mẫu"
+  ],
+  "answer": "ID3 dừng khi nút thuần nhất hoặc không còn thuộc tính để chia.",
+  "detail": "Nếu nút đã thuần, chia thêm không thể giảm entropy. Nếu hết thuộc tính nhưng còn lẫn nhãn, thường gán lớp đa số. Giới hạn độ sâu 3 chỉ là một lựa chọn cài đặt."
+ },
+ {
+  "id": "5.13",
+  "key": "B",
+  "title": "Information Gain đo gì?",
+  "opts": [
+   "Tổng entropy các con",
+   "Mức giảm entropy bình quân sau chia",
+   "Entropy của thuộc tính",
+   "Tỷ lệ phân loại đúng"
+  ],
+  "answer": "Gain đo mức giảm entropy sau khi trừ entropy trung bình có trọng số của các nhánh.",
+  "detail": "Nếu 90% mẫu đến nút có entropy 0,2 và 10% đến nút có entropy 1 thì entropy kỳ vọng sau chia là 0,9×0,2 + 0,1×1 = 0,28. Lấy trung bình đều 0,6 sẽ đánh giá quá cao nhánh nhỏ."
+ },
+ {
+  "id": "5.14",
+  "key": "B",
+  "title": "Có 6 mẫu Có và 4 mẫu Không. Entropy gần giá trị nào nhất?",
+  "opts": [
+   "1 bit",
+   "0,97 bit",
+   "0,88 bit",
+   "0,5 bit"
+  ],
+  "answer": "H = −0,6 log₂0,6 − 0,4 log₂0,4 ≈ 0,971 bit.",
+  "detail": "Đổi tần số thành 0,6 và 0,4. Hai số hạng là 0,4422 và 0,5288, tổng 0,9710 bit. Tỷ lệ 60/40 gần cân bằng hơn 70/30 nên entropy phải cao hơn 0,881 bit ở câu 5.1."
+ },
+ {
+  "id": "5.15",
+  "key": "B",
+  "title": "ID3 nguyên bản có hạn chế nào với dữ liệu thực tế?",
+  "opts": [
+   "Chỉ tạo cây nhị phân",
+   "Khó xử lý trực tiếp biến liên tục",
+   "Luôn tạo cây sâu",
+   "Yêu cầu mọi biến trong [0,1]"
+  ],
+  "answer": "ID3 cơ bản xử lý thuộc tính phân loại, nên thuộc tính số liên tục cần rời rạc hóa hoặc mở rộng cách chia.",
+  "detail": "Tuổi có thể nhận nhiều giá trị. Tạo một nhánh cho từng tuổi dễ làm dữ liệu phân tán. Có thể chia thành các khoảng trước khi dùng ID3 hoặc dùng thuật toán tự tìm ngưỡng."
+ },
+ {
+  "id": "5.16",
+  "key": "A",
+  "title": "Gini của 3 mẫu lớp A và 1 mẫu lớp B bằng bao nhiêu?",
+  "opts": [
+   "0,375",
+   "0,5",
+   "0,25",
+   "0"
+  ],
+  "answer": "Gini = 1 − (3/4)² − (1/4)² = 0,375.",
+  "detail": "Tỷ lệ lớp lần lượt là 0,75 và 0,25. Tổng bình phương bằng 0,5625 + 0,0625 = 0,625. Lấy 1 trừ đi được 0,375. Không dùng log trong công thức Gini."
+ },
+ {
+  "id": "5.17",
+  "key": "B",
+  "title": "Phép chia CART cải thiện độ thuần khi nào?",
+  "opts": [
+   "Gini có trọng số của con lớn hơn cha",
+   "Gini có trọng số của con nhỏ hơn cha",
+   "Hai con bằng số mẫu",
+   "Hai con đều có Gini 0,5"
+  ],
+  "answer": "Phép chia tốt làm Gini có trọng số của các nút con thấp hơn Gini nút cha.",
+  "detail": "Gini cha 0,5, hai con có 6 và 4 mẫu với Gini lần lượt 0 và 0,375. Gini sau chia bằng 0,6×0 + 0,4×0,375 = 0,15. Mức cải thiện là 0,35."
+ },
+ {
+  "id": "5.18",
+  "key": "C",
+  "title": "Với thuộc tính gồm X, Y, Z, CART phân nhánh thế nào?",
+  "opts": [
+   "Luôn tạo ba nhánh",
+   "Cố định một giá trị duy nhất để so sánh",
+   "Xét các cách tách thành hai nhóm để chọn cách tốt nhất",
+   "Bỏ qua vì không phải số"
+  ],
+  "answer": "CART xét các cách chia hai nhóm giá trị của thuộc tính hạng mục để chọn phép chia tốt nhất.",
+  "detail": "Có ba cách tách khác nhau nếu bỏ qua việc đổi trái và phải. Lần lượt tách riêng X, Y hoặc Z khỏi hai giá trị còn lại. Tính tiêu chí của từng cách rồi chọn cách tốt nhất."
+ },
+ {
+  "id": "5.19",
+  "key": "C",
+  "title": "Lá hồi quy với tiêu chí bình phương sai số tính dự đoán thế nào?",
+  "opts": [
+   "Lấy mode",
+   "Lấy trung vị",
+   "Lấy trung bình các mục tiêu ở lá",
+   "Lấy lớn nhất"
+  ],
+  "answer": "Với hồi quy bình phương, giá trị trung bình tại lá tối thiểu hóa tổng bình phương sai số.",
+  "detail": "Với các giá trị 2, 2, 8, trung bình bằng 4. Dự đoán 4 gây tổng lỗi bình phương 4+4+16 = 24, còn dự đoán 2 gây lỗi 36. Ví dụ này phân biệt trung bình với giá trị xuất hiện nhiều nhất."
+ },
+ {
+  "id": "5.20",
+  "key": "B",
+  "title": "Khi nào mức giảm phương sai có xu hướng lớn nhất?",
+  "opts": [
+   "Hai phương sai con lớn",
+   "Hai phương sai con đều nhỏ",
+   "Phương sai có trọng số sau chia cao hơn cha",
+   "Chỉ một con có phương sai 0, con kia bằng cha"
+  ],
+  "answer": "Mục tiêu là làm phương sai có trọng số sau chia nhỏ nhất. Chính xác hơn, mức giảm bằng phương sai cha trừ tổng phương sai có trọng số của các con.",
+  "detail": "Giữ nguyên nút cha rồi tìm tổng phương sai con có trọng số nhỏ nhất. Nếu cả hai con đều có phương sai 0 thì mức giảm bằng toàn bộ phương sai cha. Chỉ một nhánh thuần chưa đủ nếu nhánh kia lớn và phân tán mạnh."
+ },
+ {
+  "id": "6.1",
+  "key": "C",
+  "title": "Với z hữu hạn, sigmoid nhận giá trị trong khoảng nào?",
+  "opts": [
+   "[0, +∞)",
+   "(−1, 1)",
+   "(0, 1)",
+   "[0, 1] gồm cả hai đầu"
+  ],
+  "answer": "Với z hữu hạn, sigmoid 1/(1+e⁻ᶻ) nhận giá trị trong (0,1).",
+  "detail": "Với z hữu hạn, exp(−z) luôn dương nên mẫu số lớn hơn 1. Nghịch đảo vì thế dương và nhỏ hơn 1. Hai đầu 0 và 1 chỉ là giới hạn khi z tiến ra vô cực."
+ },
+ {
+  "id": "6.2",
+  "key": "B",
+  "title": "Loss thường dùng trong logistic nhị phân là gì?",
+  "opts": [
+   "MSE",
+   "Binary Cross-Entropy",
+   "Hinge loss",
+   "MAE"
+  ],
+  "answer": "Binary cross-entropy là loss phổ biến cho phân loại nhị phân bằng logistic.",
+  "detail": "Với nhãn 1, loss bằng −ln p. Nếu dự đoán p = 0,9 thì loss khoảng 0,105, còn p = 0,01 cho loss 4,605. Mô hình chịu phạt lớn khi tự tin vào lớp sai."
+ },
+ {
+  "id": "6.3",
+  "key": "B",
+  "title": "Phát biểu nào đúng về cross-entropy trong hồi quy logistic tuyến tính?",
+  "opts": [
+   "Luôn có nghiệm dạng đóng",
+   "Là hàm lồi theo tham số",
+   "Giống hệt MSE",
+   "Chỉ dùng cho đa lớp"
+  ],
+  "answer": "Với hồi quy logistic tuyến tính, binary cross-entropy là hàm lồi theo trọng số và bias.",
+  "detail": "Với z = wᵀx+b, loss một mẫu là ln(1+exp(z))−yz. Đạo hàm thứ hai theo z bằng p(1−p) ≥ 0. Vì z là hàm affine của tham số, lấy trung bình các loss vẫn cho hàm lồi. Tính lồi không đảm bảo có công thức nghiệm đóng."
+ },
+ {
+  "id": "6.4",
+  "key": "C",
+  "title": "Khi y = 1 và p rất gần 1, đóng góp gradient của mẫu với đặc trưng hữu hạn cố định là gì?",
+  "opts": [
+   "Âm lớn",
+   "Dương lớn",
+   "Gần 0",
+   "Bằng 1"
+  ],
+  "answer": "Khi p̂ ≈ 1 và y = 1, hệ số p̂ − y gần 0 nên đóng góp gradient gần 0 với đặc trưng hữu hạn.",
+  "detail": "Nếu y = 1, p = 0,999 và đặc trưng bằng 2, đóng góp trước khi chia N là (0,999−1)×2 = −0,002. Đây là số gần 0. Dấu còn phụ thuộc vào dấu của đặc trưng."
+ },
+ {
+  "id": "6.5",
+  "key": "B",
+  "title": "MLE trong hồi quy logistic nhằm làm gì?",
+  "opts": [
+   "Giảm khoảng cách hình học",
+   "Cực đại hóa likelihood của dữ liệu quan sát",
+   "Cực đại margin",
+   "Giảm số tham số"
+  ],
+  "answer": "MLE cực đại hóa likelihood của nhãn quan sát được theo tham số mô hình.",
+  "detail": "Với mỗi bộ tham số, nhân các xác suất mà mô hình gán cho nhãn thực tế của các mẫu độc lập. Lấy log biến tích thành tổng và giữ thứ tự. Đổi dấu biến cực đại likelihood thành cực tiểu cross-entropy."
+ },
+ {
+  "id": "6.6",
+  "key": "C",
+  "title": "Độ rộng toàn bộ lề giữa hai mặt đỡ chuẩn hóa của SVM bằng gì?",
+  "opts": [
+   "‖w‖",
+   "1/‖w‖",
+   "2/‖w‖",
+   "‖w‖²"
+  ],
+  "answer": "Khoảng cách giữa hai mặt wᵀx+b = ±1 là 2/||w||. Khoảng cách từ biên giữa đến một mặt là 1/||w||.",
+  "detail": "Chuẩn hóa hai mặt đỡ thành wᵀx+b = +1 và −1. Mỗi mặt cách mặt quyết định 1/‖w‖. Cộng hai phía được 2/‖w‖. Nếu thầy hỏi khoảng cách một phía thì dùng 1/‖w‖."
+ },
+ {
+  "id": "6.7",
+  "key": "C",
+  "title": "Support vectors được nhận diện thế nào trong bài toán đối ngẫu?",
+  "opts": [
+   "Luôn sai phía",
+   "Nằm trên mặt quyết định",
+   "Có αᵢ > 0",
+   "Luôn cách mặt quyết định dưới 1"
+  ],
+  "answer": "Support vectors có hệ số đối ngẫu αᵢ &gt; 0 và đóng góp vào biểu diễn nghiệm SVM.",
+  "detail": "Trong biểu thức w = Σαᵢyᵢxᵢ, mẫu có αᵢ dương mới đóng góp trực tiếp. Với lề mềm, các điểm này có thể nằm trên mặt đỡ hoặc vi phạm lề. Mặt quyết định nằm giữa hai mặt đỡ."
+ },
+ {
+  "id": "6.8",
+  "key": "B",
+  "title": "Tăng C trong SVM lề mềm thường có tác động nào?",
+  "opts": [
+   "Lề rộng, chấp nhận nhiều vi phạm",
+   "Phạt mạnh vi phạm, lề có thể hẹp hơn",
+   "Luôn tăng số support vector",
+   "Bỏ qua hoàn toàn nhiễu"
+  ],
+  "answer": "C lớn phạt vi phạm mạnh hơn, thường ưu tiên giảm vi phạm và có thể làm margin hẹp hơn.",
+  "detail": "Trong ½‖w‖² + CΣξᵢ, mỗi đơn vị vi phạm tốn C. Khi C tăng, mô hình có thể chấp nhận lề hẹp hơn để giảm vi phạm. Dữ liệu nhiễu có thể làm lựa chọn này kém hiệu quả trên mẫu mới."
+ },
+ {
+  "id": "6.9",
+  "key": "B",
+  "title": "SVM đối ngẫu có bao nhiêu biến α?",
+  "opts": [
+   "Bằng số chiều",
+   "Bằng số mẫu huấn luyện N",
+   "Luôn là 2",
+   "Chỉ bằng số support vector"
+  ],
+  "answer": "Bài toán đối ngẫu có một biến αᵢ cho mỗi mẫu huấn luyện, tổng cộng N biến.",
+  "detail": "Với 100 mẫu và 4 đặc trưng, ta có 100 hệ số α. Chỉ sau khi tối ưu mới biết bao nhiêu hệ số khác 0. Vì thế số biến ban đầu khác với số vector hỗ trợ tìm được."
+ },
+ {
+  "id": "6.10",
+  "key": "B",
+  "title": "Kernel trick yêu cầu tính tường minh vector đặc trưng sau ánh xạ. Đúng hay sai?",
+  "opts": [
+   "Đúng",
+   "Sai"
+  ],
+  "answer": "Kernel trick tính tích vô hướng trong không gian đặc trưng một cách ngầm định, không cần xây ánh xạ tường minh.",
+  "detail": "Ta chỉ cần giá trị K(x,z) = φ(x)ᵀφ(z). Chẳng hạn kernel đa thức tính (xᵀz+1)² ngay từ dữ liệu gốc mà không cần liệt kê các bình phương và tích chéo."
+ },
+ {
+  "id": "6.11",
+  "key": "B",
+  "title": "Sigmoid trong logistic có vai trò gì?",
+  "opts": [
+   "Tạo số thực bất kỳ",
+   "Đổi điểm tuyến tính thành xác suất trong (0,1)",
+   "Trực tiếp dựng một đường thẳng",
+   "Tính khoảng cách đến biên"
+  ],
+  "answer": "Sigmoid biến tổ hợp tuyến tính z thành giá trị trong (0,1) để ước lượng xác suất.",
+  "detail": "Khi z = 0, p = 0,5. Khi z = ln 3, p = 1/(1+1/3) = 0,75. Nếu dùng ngưỡng 0,5 thì điểm số dương được xếp vào lớp 1."
+ },
+ {
+  "id": "6.12",
+  "key": "A",
+  "title": "Binary cross-entropy của một mẫu có nhãn y và xác suất p là gì?",
+  "opts": [
+   "−[y ln p + (1−y) ln(1−p)]",
+   "(y−p)²",
+   "Giá trị tuyệt đối của y−p",
+   "max(0, 1−yp)"
+  ],
+  "answer": "Loss một mẫu là −[y log p + (1−y) log(1−p)].",
+  "detail": "Thay y = 1 thì hạng chứa 1−y biến mất, còn −ln p. Thay y = 0 thì còn −ln(1−p). Cả hai đều là âm log xác suất gán cho lớp đúng."
+ },
+ {
+  "id": "6.13",
+  "key": "C",
+  "title": "Khi nào gradient logistic của một mẫu thường gần 0 với đặc trưng cố định?",
+  "opts": [
+   "Dự đoán sai hoàn toàn",
+   "Cứ xa biên là được",
+   "Xác suất dự đoán rất gần nhãn thật",
+   "Tốc độ học bằng 0"
+  ],
+  "answer": "Khi xác suất dự đoán gần nhãn thật, hiệu p−y gần 0 nên gradient theo trọng số nhỏ.",
+  "detail": "Tại y = 1, nếu p gần 0 thì mẫu nằm xa biên nhưng sai rất tự tin và p−y gần −1. Do đó chỉ xét khoảng cách đến biên chưa đủ. Đặt η bằng 0 chỉ chặn cập nhật, gradient vẫn có thể khác 0."
+ },
+ {
+  "id": "6.14",
+  "key": "A",
+  "title": "Nếu mọi xᵢⱼ đều bằng 0, GD thuần không phạt ảnh hưởng wⱼ thế nào?",
+  "opts": [
+   "Gradient theo wⱼ bằng 0, wⱼ giữ nguyên",
+   "Gradient vô cùng",
+   "Tự thêm bias",
+   "Sigmoid trả về 0"
+  ],
+  "answer": "Nếu mọi xᵢⱼ = 0 thì gradient phần loss theo wⱼ bằng 0. Nếu có regularization, gradient của phần phạt vẫn có thể khác 0.",
+  "detail": "Mỗi hạng (pᵢ−yᵢ)xᵢⱼ đều bằng 0. Thay wⱼ bằng giá trị khác cũng không làm thay đổi dự đoán trên tập này. Các trọng số khác và bias vẫn có thể thay đổi."
+ },
+ {
+  "id": "6.15",
+  "key": "B",
+  "title": "Vì sao MSE ít dùng cho hồi quy logistic?",
+  "opts": [
+   "MSE luôn dương nghiêm ngặt",
+   "Kết hợp sigmoid có thể làm bài toán không lồi",
+   "MSE không khả vi",
+   "MSE chỉ dùng được cho hồi quy tuyến tính"
+  ],
+  "answer": "MSE kết hợp sigmoid có thể tạo mục tiêu không lồi theo tham số. Cross-entropy cho mô hình logistic tuyến tính có tính lồi.",
+  "detail": "Với ½(p−y)², đạo hàm theo z là (p−y)p(1−p). Khi y = 1 và p gần 0, thừa số p(1−p) làm gradient rất nhỏ dù dự đoán sai nhiều. Cross-entropy cho đạo hàm p−y nên tránh được hiện tượng này ở đầu ra."
+ },
+ {
+  "id": "6.16",
+  "key": "C",
+  "title": "SVM lề cứng tối thiểu ½‖w‖² nhằm làm gì?",
+  "opts": [
+   "Giảm số support vector",
+   "Tăng bias",
+   "Cực đại hóa độ rộng lề",
+   "Chỉ để mọi điểm được phân đúng"
+  ],
+  "answer": "Tối thiểu hóa ½||w||² dưới ràng buộc hard margin tương đương cực đại độ rộng margin.",
+  "detail": "Các ràng buộc yᵢ(wᵀxᵢ+b) ≥ 1 đảm bảo phân đúng và cố định thang đo. Khi ấy giảm ‖w‖ làm lề rộng hơn. Bình phương giữ thứ tự trên số không âm và hệ số ½ giúp đạo hàm gọn."
+ },
+ {
+  "id": "6.17",
+  "key": "D",
+  "title": "Điểm nào có αᵢ = 0 trong SVM chuẩn?",
+  "opts": [
+   "Support vector",
+   "Điểm bên trong lề",
+   "Điểm phân sai",
+   "Điểm đúng lớp nằm hẳn ngoài lề"
+  ],
+  "answer": "Theo điều kiện tối ưu, điểm nằm ngoài margin và được phân loại đúng có αᵢ = 0.",
+  "detail": "Nếu yᵢf(xᵢ) &gt; 1 thì ràng buộc đã thỏa với khoảng dư dương. Điều kiện bù trừ của nghiệm tối ưu buộc hệ số αᵢ bằng 0. Điểm đó không góp vào tổng xác định w."
+ },
+ {
+  "id": "6.18",
+  "key": "B",
+  "title": "C trong SVM lề mềm điều chỉnh gì?",
+  "opts": [
+   "Số chiều",
+   "Đánh đổi độ rộng lề và chi phí vi phạm",
+   "Tốc độ học",
+   "Ngưỡng quyết định"
+  ],
+  "answer": "C cân bằng độ rộng margin với hình phạt do vi phạm biên.",
+  "detail": "C nhỏ cho phép chấp nhận một số vi phạm để giữ lề rộng. C lớn tăng chi phí của vi phạm. Có thể so sánh các giá trị C trên validation để chọn mức phù hợp với nhiễu."
+ },
+ {
+  "id": "6.19",
+  "key": "C",
+  "title": "Một điểm nằm sai phía mặt quyết định trong SVM lề mềm có giá trị nào?",
+  "opts": [
+   "ξᵢ = 0",
+   "0 < ξᵢ < 1",
+   "ξᵢ > 1",
+   "ξᵢ < 0"
+  ],
+  "answer": "Với slack tối thiểu ξᵢ = max(0,1−yᵢf(xᵢ)), điểm sai phía biên có ξᵢ &gt; 1. Điểm đúng lớp nhưng trong margin có 0 &lt; ξᵢ &lt; 1.",
+  "detail": "Nếu yᵢf(xᵢ) = −0,3, ràng buộc −0,3 ≥ 1−ξᵢ yêu cầu ξᵢ ≥ 1,3. Với 0 &lt; ξᵢ &lt; 1 ở nghiệm tối ưu, điểm vẫn đúng phía nhưng nằm trong lề."
+ },
+ {
+  "id": "6.20",
+  "key": "C",
+  "title": "Kernel trick cho phép làm gì?",
+  "opts": [
+   "Giảm số mẫu",
+   "Bỏ hoàn toàn khái niệm ánh xạ đặc trưng",
+   "Tính tích vô hướng trong không gian mới qua ánh xạ ngầm",
+   "Loại bỏ điểm nhiễu"
+  ],
+  "answer": "Kernel trick cho phép tính tích vô hướng trong không gian đặc trưng mà không cần xây ánh xạ tường minh.",
+  "detail": "Một đường phân cách tuyến tính trên các đặc trưng mới có thể trở thành đường cong trong không gian gốc. Ví dụ, thêm đặc trưng x₁²+x₂² giúp dùng ngưỡng bán kính để tách hai vòng tròn đồng tâm."
+ },
+ {
+  "id": "7.1",
+  "key": "B",
+  "title": "K-means thuộc loại học nào?",
+  "opts": [
+   "Có giám sát",
+   "Không giám sát",
+   "Bán giám sát",
+   "Tăng cường"
+  ],
+  "answer": "K-means phân cụm dữ liệu không có nhãn.",
+  "detail": "Đầu vào gồm các vector dữ liệu và số cụm mong muốn. Thuật toán không nhận nhãn đúng cho từng điểm. Mã cụm 0 và 1 có thể đổi chỗ mà cách nhóm vẫn như cũ."
+ },
+ {
+  "id": "7.2",
+  "key": "C",
+  "title": "Mỗi cụm K-means được đại diện bởi gì?",
+  "opts": [
+   "Điểm xa nhất",
+   "Trung vị",
+   "Trung bình các điểm trong cụm",
+   "Điểm gần tâm nhất"
+  ],
+  "answer": "Mỗi cụm được đại diện bởi trung bình các điểm trong cụm.",
+  "detail": "Hai điểm (1,2) và (5,4) cho tâm ((1+5)/2, (2+4)/2) = (3,3). Trung bình được tính theo từng tọa độ nên tâm không nhất thiết có trong tập ban đầu."
+ },
+ {
+  "id": "7.3",
+  "key": "B",
+  "title": "K-means tối thiểu hóa đại lượng nào?",
+  "opts": [
+   "Khoảng cách bình phương giữa các cụm",
+   "Tổng bình phương khoảng cách nội cụm WCSS",
+   "Silhouette",
+   "Log-likelihood"
+  ],
+  "answer": "K-means tối thiểu hóa tổng bình phương khoảng cách nội cụm, WCSS.",
+  "detail": "Cụm 1, 3, 5 có tâm 3 nên đóng góp (1−3)² + (3−3)² + (5−3)² = 8. Cộng kết quả của các cụm để được WCSS. Khoảng cách giữa hai tâm không xuất hiện trong tổng."
+ },
+ {
+  "id": "7.4",
+  "key": "C",
+  "title": "K-means chuẩn với cách xử lý hòa nhất quán thường hội tụ thế nào?",
+  "opts": [
+   "Luôn tới tối ưu toàn cục",
+   "Luôn dao động",
+   "Tới nghiệm cục bộ sau hữu hạn bước",
+   "Không hội tụ nếu có nhiễu"
+  ],
+  "answer": "Các bước gán điểm và cập nhật tâm không làm tăng mục tiêu. Thuật toán thường dừng ở nghiệm cục bộ, không bảo đảm tối ưu toàn cục.",
+  "detail": "Gán về tâm gần nhất và tính lại trung bình đều không làm tăng WCSS. Số cách gán hữu hạn nên với quy tắc xử lý hòa nhất quán và không có cụm rỗng, thuật toán dừng ở cấu hình ổn định. Kết quả có thể kém hơn lần khởi tạo khác."
+ },
+ {
+  "id": "7.5",
+  "key": "C",
+  "title": "Mỗi vòng K-means cập nhật tâm bằng gì?",
+  "opts": [
+   "Điểm gần tâm cũ nhất",
+   "Trung vị",
+   "Trung bình các điểm được gán",
+   "Gradient descent"
+  ],
+  "answer": "Tâm mới là trung bình tọa độ các điểm được gán vào cụm.",
+  "detail": "Khi cố định các điểm trong cụm, mục tiêu theo tâm m là Σ‖x−m‖². Đạo hàm bằng 2Σ(m−x). Đặt bằng 0 cho m = Σx/n với n là số điểm trong cụm."
+ },
+ {
+  "id": "7.6",
+  "key": "B",
+  "title": "Khởi tạo tâm ảnh hưởng gì?",
+  "opts": [
+   "Không ảnh hưởng",
+   "Tốc độ hội tụ và chất lượng cụm",
+   "Chỉ số vòng lặp",
+   "Không đáng kể khi dùng Euclid"
+  ],
+  "answer": "Tâm ban đầu ảnh hưởng số vòng lặp và nghiệm cuối cùng.",
+  "detail": "Nếu hai tâm cùng nằm trong một nhóm dày đặc, thuật toán có thể chia nhóm này làm đôi và gộp hai nhóm xa. Thử nhiều lần với cùng K rồi so WCSS giúp giảm phụ thuộc vào một lần chọn tâm."
+ },
+ {
+  "id": "7.7",
+  "key": "C",
+  "title": "K-means++ khác cách khởi tạo ngẫu nhiên đều thế nào?",
+  "opts": [
+   "Mọi tâm đều chọn ngẫu nhiên đều",
+   "Tâm đầu luôn là gốc",
+   "Ưu tiên các tâm cách xa tâm đã chọn",
+   "Chọn điểm gần biên nhất"
+  ],
+  "answer": "K-means++ ưu tiên chọn tâm mới ở xa các tâm đã chọn theo xác suất tỷ lệ với bình phương khoảng cách gần nhất.",
+  "detail": "Sau tâm đầu tiên, lấy D là khoảng cách đến tâm gần nhất đã chọn. Hai điểm có D bằng 2 và 4 sẽ có trọng số chọn 4 và 16. Điểm xa có cơ hội cao gấp bốn lần, chứ không chắc chắn được chọn."
+ },
+ {
+  "id": "7.8",
+  "key": "B",
+  "title": "Một vòng K-means với N mẫu, K cụm và d chiều có độ phức tạp nào?",
+  "opts": [
+   "O(Nd)",
+   "O(NKd)",
+   "O(K²d)",
+   "O(K log N)"
+  ],
+  "answer": "Gán N điểm vào K tâm trong d chiều cần khoảng O(NKd) cho một vòng lặp thông thường.",
+  "detail": "Mỗi điểm phải so với K tâm. Mỗi khoảng cách cần xét d tọa độ nên có N×K×d lượt xử lý tọa độ. Với 100 điểm, 3 tâm và 2 chiều, riêng bước gán xét 600 cặp tọa độ."
+ },
+ {
+  "id": "7.9",
+  "key": "B",
+  "title": "Khi tăng K, WCSS tối ưu thường thay đổi ra sao?",
+  "opts": [
+   "Tăng",
+   "Giảm hoặc giữ nguyên",
+   "Luôn giữ nguyên",
+   "Tăng rồi giảm"
+  ],
+  "answer": "WCSS tối ưu không tăng khi tăng K, thường giảm. Kết quả một lần chạy có thể khác do khởi tạo và không nhất thiết giảm nghiêm ngặt.",
+  "detail": "Khi thêm tâm, có thể giữ các tâm cũ nên nghiệm tốt nhất không thể tệ hơn. Khi mỗi điểm riêng biệt đã có tâm, WCSS bằng 0 và không thể giảm tiếp. Vì thế chữ “luôn giảm” trong B nên hiểu là xu hướng giảm."
+ },
+ {
+  "id": "7.10",
+  "key": "B",
+  "title": "K-means có hạn chế cơ bản nào?",
+  "opts": [
+   "Không xử lý được nhiều chiều",
+   "Cần chọn K và phù hợp nhất với cụm dạng cầu",
+   "Luôn cho kết quả khác nhau",
+   "Chỉ chạy dưới 1.000 mẫu"
+  ],
+  "answer": "K-means cần chọn K trước và thường phù hợp với các cụm tương đối gọn, gần dạng cầu.",
+  "detail": "Phép gán theo tâm gần nhất tạo các vùng có biên thẳng trong hai chiều. Vì vậy mô hình hợp với các cụm gọn, tương đối tròn và khó mô tả cụm uốn cong hay mật độ rất khác nhau."
+ },
+ {
+  "id": "7.11",
+  "key": "B",
+  "title": "K-means gán một điểm vào cụm nào?",
+  "opts": [
+   "Tâm xa nhất",
+   "Tâm gần nhất theo Euclid",
+   "Mật độ cao nhất",
+   "Silhouette cao nhất"
+  ],
+  "answer": "Bước gán chọn tâm gần nhất theo khoảng cách Euclid.",
+  "detail": "Với điểm 3 và hai tâm 1, 8, khoảng cách lần lượt là 2 và 5 nên chọn tâm 1. So bình phương 4 và 25 cho cùng thứ tự, vì vậy có thể bỏ bước lấy căn."
+ },
+ {
+  "id": "7.12",
+  "key": "A",
+  "title": "Độ đo nào phù hợp với K-means chuẩn dùng tâm trung bình?",
+  "opts": [
+   "Euclid với mục tiêu bình phương khoảng cách",
+   "Euclid và Manhattan thay thế tùy ý",
+   "Mọi metric",
+   "Chỉ cosine"
+  ],
+  "answer": "K-means chuẩn dùng khoảng cách Euclid bình phương và tâm trung bình. Dùng Manhattan thường dẫn đến biến thể K-medians.",
+  "detail": "Gán theo khoảng cách Euclid và tối ưu bình phương khoảng cách phù hợp với phép lấy trung bình. Nếu tối ưu tổng khoảng cách Manhattan, điểm tối ưu theo từng tọa độ là trung vị, dẫn đến k-medians."
+ },
+ {
+  "id": "7.13",
+  "key": "A",
+  "title": "Phương pháp elbow chọn K dựa vào gì?",
+  "opts": [
+   "Điểm khuỷu trên đồ thị WCSS theo K",
+   "Độ chính xác phân lớp",
+   "Log-likelihood",
+   "Số tâm hội tụ"
+  ],
+  "answer": "Elbow vẽ WCSS theo K và tìm điểm mà lợi ích giảm WCSS bắt đầu chậm lại.",
+  "detail": "Giả sử K từ 1 đến 5 có WCSS là 500, 260, 100, 92, 87. Sau K = 3, thêm một tâm chỉ giảm 8 rồi 5, nên 3 là ứng viên hợp lý. Có dữ liệu không có khuỷu rõ."
+ },
+ {
+  "id": "7.14",
+  "key": "B",
+  "title": "K-means thường xử lý hai cụm dạng vòng tròn đồng tâm thế nào?",
+  "opts": [
+   "Tách hoàn hảo",
+   "Khó tách đúng",
+   "Chỉ cần tăng K là được",
+   "Không thể chạy"
+  ],
+  "answer": "Cụm không lồi như hai vòng đồng tâm thường bị K-means chia sai vì quy tắc tâm gần nhất.",
+  "detail": "Hai vòng có thể có cùng tâm trung bình. Một đường trung trực giữa hai tâm ước lượng chia mặt phẳng thành hai nửa và khó phân biệt vòng trong với vòng ngoài. DBSCAN có thể theo từng vòng nếu mật độ phù hợp."
+ },
+ {
+  "id": "7.15",
+  "key": "B",
+  "title": "Inertia trong K-means là gì?",
+  "opts": [
+   "Tổng khoảng cách đến tâm",
+   "Tổng bình phương khoảng cách đến tâm",
+   "Số vòng lặp",
+   "Số điểm bị gán sai"
+  ],
+  "answer": "Inertia là tổng bình phương khoảng cách từ điểm đến tâm cụm được gán.",
+  "detail": "Hai điểm cách tâm 2 và 3 đóng góp 2²+3² = 13 vào inertia, trong khi tổng khoảng cách là 5. Nên so inertia trên cùng dữ liệu và cách chuẩn hóa."
+ },
+ {
+  "id": "7.16",
+  "key": "C",
+  "title": "Có thể xử lý một cụm rỗng thế nào?",
+  "opts": [
+   "Bắt buộc dừng ngay",
+   "Luôn giữ nguyên tâm",
+   "Khởi tạo lại tâm hoặc loại cụm tùy triển khai",
+   "Gán mọi điểm vào cụm rỗng"
+  ],
+  "answer": "Cụm rỗng có thể được khởi tạo lại tâm hoặc xử lý bằng cách loại bỏ tùy triển khai.",
+  "detail": "Tính trung bình khi n = 0 dẫn đến chia cho 0. Một cách giữ đủ K cụm là chuyển tâm rỗng đến điểm đang có sai số lớn rồi gán lại. Cách xử lý cụ thể tùy thuật toán."
+ },
+ {
+  "id": "7.17",
+  "key": "B",
+  "title": "K-means khác k-medoids ở đâu?",
+  "opts": [
+   "Dùng điểm thực làm đại diện",
+   "Dùng trung bình có thể không trùng mẫu nào",
+   "Dùng Mahalanobis",
+   "Không cần K"
+  ],
+  "answer": "K-means dùng mean, có thể không trùng điểm dữ liệu. K-medoids dùng một điểm thực làm đại diện.",
+  "detail": "Với cụm 1, 2, 9, trung bình là 4 dù không có điểm 4. Medoid theo khoảng cách tuyệt đối là 2 vì tổng khoảng cách tới các điểm còn lại nhỏ nhất trong ba ứng viên."
+ },
+ {
+  "id": "7.18",
+  "key": "C",
+  "title": "Khi đã hội tụ hoàn toàn, chạy tiếp với cùng quy tắc gán sẽ thế nào?",
+  "opts": [
+   "Tâm tiếp tục đổi",
+   "Nhãn luôn đổi",
+   "Tâm và nhãn giữ nguyên",
+   "Loss tiếp tục giảm"
+  ],
+  "answer": "Khi đã hội tụ ổn định, tâm và nhãn không đổi trong các vòng tiếp theo, theo quy tắc xử lý hòa cố định.",
+  "detail": "Nếu nhãn đã giữ nguyên, tính lại trung bình vẫn cho chính các tâm đó. Với cách phá hòa cố định, bước gán tiếp cũng không đổi. Nếu chỉ dừng do hết số vòng, kết luận này chưa chắc đúng."
+ },
+ {
+  "id": "7.19",
+  "key": "B",
+  "title": "K-means có liên hệ với trường hợp giới hạn của thuật toán nào?",
+  "opts": [
+   "Gradient Boosting",
+   "EM cho hỗn hợp Gaussian có hiệp phương sai cầu",
+   "SVM",
+   "Hồi quy logistic"
+  ],
+  "answer": "K-means liên hệ với giới hạn của Gaussian mixture có hiệp phương sai cầu chung khi phương sai tiến về 0 và dùng gán cứng.",
+  "detail": "Ở mô hình Gaussian có trọng số bằng nhau và cùng hiệp phương sai cầu, thành phần gần tâm nhất có xác suất hậu nghiệm cao nhất. Khi phương sai tiến về 0, phép gán mềm tập trung vào tâm gần nhất nếu không hòa. K-means dùng gán cứng ngay từ đầu."
+ },
+ {
+  "id": "7.20",
+  "key": "B",
+  "title": "Tuổi và thu nhập khác thang đo rất lớn. Nên làm gì trước K-means?",
+  "opts": [
+   "Giữ nguyên mọi trường hợp",
+   "Chuẩn hóa đặc trưng",
+   "Nhân đôi K",
+   "Luôn chuyển sang cosine"
+  ],
+  "answer": "Chuẩn hóa giúp đặc trưng có thang đo lớn không chi phối khoảng cách.",
+  "detail": "Chênh 10 năm đóng góp 100 vào bình phương khoảng cách, còn chênh 1 triệu đồng tính theo đồng đóng góp 10¹². Trừ trung bình và chia độ lệch chuẩn từng cột giúp so theo mức biến thiên tương đối."
+ },
+ {
+  "id": "7.21",
+  "key": "A",
+  "title": "DBSCAN viết tắt của gì?",
+  "opts": [
+   "Density-Based Spatial Clustering of Applications with Noise",
+   "Distribution-Based Sampling Clustering and Noise",
+   "Distance-Based Scanning Clustering Algorithm",
+   "Data-Based Smart Clustering Network"
+  ],
+  "answer": "DBSCAN là Density-Based Spatial Clustering of Applications with Noise.",
+  "detail": "“Density-Based” nói đến mật độ lân cận. “With Noise” cho phép các điểm lẻ không thuộc cụm. Thuật toán mở rộng cụm từ các vùng có đủ điểm ở gần nhau."
+ },
+ {
+  "id": "7.22",
+  "key": "C",
+  "title": "Tham số nào không cần cho DBSCAN?",
+  "opts": [
+   "ε",
+   "minPts",
+   "Số cụm K",
+   "Hàm khoảng cách"
+  ],
+  "answer": "DBSCAN không yêu cầu số cụm K. Các tham số chính là eps, minPts và cách đo khoảng cách.",
+  "detail": "Bán kính ε xác định thế nào là gần, minPts xác định bao nhiêu điểm là đủ dày. Sau khi mở rộng các vùng liên thông mới biết số cụm, có thể bằng 0 nếu không có điểm lõi."
+ },
+ {
+  "id": "7.23",
+  "key": "B",
+  "title": "Điểm lõi của DBSCAN thỏa điều kiện nào?",
+  "opts": [
+   "Nằm ở tâm cụm",
+   "Có ít nhất minPts điểm trong lân cận ε",
+   "Cách mọi điểm khác dưới ε",
+   "Không có láng giềng"
+  ],
+  "answer": "Core point có ít nhất minPts điểm trong lân cận eps, thường tính cả chính nó.",
+  "detail": "Nếu minPts = 4 và có ba điểm khác nằm cách điểm đang xét không quá ε, tính cả chính nó được 4. Điểm này có thể mở rộng cụm tới các láng giềng."
+ },
+ {
+  "id": "7.24",
+  "key": "B",
+  "title": "Điểm biên của DBSCAN là gì?",
+  "opts": [
+   "Điểm lõi ở rìa",
+   "Điểm không phải lõi trong lân cận một lõi",
+   "Luôn là nhiễu",
+   "Điểm có đúng minPts hàng xóm"
+  ],
+  "answer": "Border point không đủ điều kiện core nhưng nằm trong lân cận của một core point.",
+  "detail": "Với minPts = 5, một điểm chỉ có ba điểm trong lân cận vẫn có thể nằm gần một điểm lõi. Nó được nhận vào cụm nhưng không tự mở rộng cụm sang các điểm xa hơn."
+ },
+ {
+  "id": "7.25",
+  "key": "B",
+  "title": "Cụm DBSCAN được định nghĩa ra sao?",
+  "opts": [
+   "Các điểm gần tâm nhất",
+   "Tập cực đại các điểm liên thông theo mật độ",
+   "Các điểm gần cùng một tâm dưới ε",
+   "Các điểm cùng nhãn K-means"
+  ],
+  "answer": "Một cụm DBSCAN là tập tối đại các điểm kết nối theo mật độ.",
+  "detail": "Hai điểm ở hai đầu cụm có thể cách nhau xa hơn ε. Chúng vẫn thuộc cùng vùng nếu có thể đi từ một điểm lõi chung tới cả hai qua chuỗi các bước mở rộng từ điểm lõi. Tính cực đại yêu cầu lấy hết vùng có thể mở rộng."
+ },
+ {
+  "id": "7.26",
+  "key": "A",
+  "title": "Điểm nhiễu trong DBSCAN là gì?",
+  "opts": [
+   "Điểm không thuộc cụm nào",
+   "Điểm trong cụm nhưng xa tâm",
+   "Điểm lõi không có điểm biên",
+   "Điểm mật độ cao nhất"
+  ],
+  "answer": "Noise là điểm không được gán vào cụm nào theo tiêu chí mật độ.",
+  "detail": "Một điểm không đủ mật độ làm lõi và cũng không nằm trong lân cận lõi nào sẽ không thuộc cụm. Điểm bị đánh dấu nhiễu lúc đầu có thể được nhận làm điểm biên khi duyệt tiếp."
+ },
+ {
+  "id": "7.27",
+  "key": "B",
+  "title": "DBSCAN có ưu điểm gì so với K-means?",
+  "opts": [
+   "Luôn nhanh hơn",
+   "Không cần K, phát hiện nhiễu và cụm hình dạng phức tạp",
+   "Không cần tham số",
+   "Luôn tốt ở nhiều chiều"
+  ],
+  "answer": "DBSCAN không cần chọn số cụm trước, có thể tìm cụm hình dạng bất kỳ và đánh dấu nhiễu.",
+  "detail": "Chuỗi điểm lõi có thể đi dọc một cung cong, nên cụm không cần xoay quanh một tâm duy nhất. Những điểm lẻ ở xa chuỗi có thể bị loại khỏi cụm. Kết quả vẫn phụ thuộc ε và minPts."
+ },
+ {
+  "id": "7.28",
+  "key": "B",
+  "title": "Hạn chế chính của DBSCAN là gì?",
+  "opts": [
+   "Không thể chạy trên 1.000 điểm",
+   "Nhạy với ε, minPts và mật độ không đều",
+   "Chỉ tìm cụm chữ nhật",
+   "Luôn bắt buộc chuẩn hóa"
+  ],
+  "answer": "Kết quả nhạy với eps và minPts, đặc biệt khi mật độ các cụm khác nhau nhiều.",
+  "detail": "Bán kính nhỏ đủ để tách hai vùng dày có thể biến vùng thưa thành nhiễu. Nếu tăng bán kính để nhận vùng thưa, hai vùng dày có thể bị nối lại. Một giá trị ε chung khó thỏa cả hai mục tiêu."
+ },
+ {
+  "id": "7.29",
+  "key": "B",
+  "title": "Khi ε quá lớn, DBSCAN có xu hướng gì?",
+  "opts": [
+   "Tạo nhiều cụm nhỏ",
+   "Gộp thành một hoặc ít cụm",
+   "Mọi điểm thành nhiễu",
+   "Không ảnh hưởng"
+  ],
+  "answer": "Eps quá lớn dễ nối các vùng thành một hoặc rất ít cụm.",
+  "detail": "Khi ε lớn hơn đường kính dữ liệu và minPts không vượt số mẫu, mọi điểm đều thấy toàn bộ tập. Mọi điểm đều là lõi và cuối cùng chỉ còn một cụm."
+ },
+ {
+  "id": "7.30",
+  "key": "B",
+  "title": "Tăng minPts với ε cố định ảnh hưởng số điểm lõi thế nào?",
+  "opts": [
+   "Tăng",
+   "Giảm hoặc giữ nguyên",
+   "Luôn không đổi",
+   "Không phụ thuộc minPts"
+  ],
+  "answer": "Tăng minPts làm điều kiện core chặt hơn, nên số core point không tăng và thường giảm.",
+  "detail": "Giữ ε cố định, một điểm có 5 phần tử trong lân cận đạt ngưỡng 4 nhưng trượt ngưỡng 6. Điểm cũ không đạt càng không thể đạt ngưỡng mới. Số lõi có thể giữ nguyên nếu không điểm nào mất điều kiện."
+ },
+ {
+  "id": "8.1",
+  "key": "B",
+  "title": "Ý tưởng chính của học kết hợp là gì?",
+  "opts": [
+   "Dùng duy nhất một mô hình phức tạp",
+   "Kết hợp nhiều mô hình con",
+   "Chỉ tăng số đặc trưng",
+   "Giảm số mẫu"
+  ],
+  "answer": "Ensemble kết hợp nhiều mô hình để cải thiện dự đoán tổng hợp.",
+  "detail": "Ba bộ phân loại dự đoán Có, Không, Có thì biểu quyết cho Có. Nếu các mô hình thường sai ở những mẫu khác nhau, số đông có thể sửa được lỗi đơn lẻ. Các mô hình luôn sai giống nhau ít có lợi khi kết hợp."
+ },
+ {
+  "id": "8.2",
+  "key": "B",
+  "title": "Bootstrap chuẩn với mẫu gốc kích thước n thực hiện thế nào?",
+  "opts": [
+   "Rút không hoàn lại",
+   "Rút có hoàn lại n lần",
+   "Thêm nhiễu",
+   "Chuẩn hóa"
+  ],
+  "answer": "Bootstrap lấy mẫu ngẫu nhiên có hoàn lại, thường lấy n lần cho tập gốc có n quan sát.",
+  "detail": "Từ A, B, C, D, một mẫu hợp lệ là A, C, C, D. Sau mỗi lần lấy, phần tử được trả lại nên C có thể lặp và B có thể vắng mặt dù kích thước mẫu vẫn là 4."
+ },
+ {
+  "id": "8.3",
+  "key": "C",
+  "title": "Với n lớn, xác suất một quan sát vắng mặt trong mẫu bootstrap kích thước n xấp xỉ bao nhiêu?",
+  "opts": [
+   "0,5",
+   "0,632",
+   "0,368",
+   "0,1"
+  ],
+  "answer": "Xác suất một mẫu vắng mặt sau n lần lấy có hoàn lại là (1−1/n)ⁿ, tiến tới e⁻¹ ≈ 0,368 khi n lớn.",
+  "detail": "Một lần rút bỏ qua một quan sát cụ thể với xác suất 1−1/n. Nhân xác suất của n lượt rút độc lập được (1−1/n)^n. Phần bù khoảng 63,2% là xác suất xuất hiện ít nhất một lần."
+ },
+ {
+  "id": "8.4",
+  "key": "C",
+  "title": "Các mô hình bagging được huấn luyện thế nào?",
+  "opts": [
+   "Tuần tự dựa vào lỗi trước",
+   "Độc lập trên cùng toàn bộ dữ liệu",
+   "Độc lập trên các mẫu bootstrap khác nhau",
+   "Chia sẻ trọng số"
+  ],
+  "answer": "Bagging huấn luyện các mô hình độc lập trên các mẫu bootstrap khác nhau.",
+  "detail": "Mỗi cây nhận một mẫu bootstrap riêng. Không cần đợi kết quả cây trước để tạo mục tiêu cho cây sau, nên có thể huấn luyện song song. Các mẫu có thể trùng nhau một phần."
+ },
+ {
+  "id": "8.5",
+  "key": "B",
+  "title": "Bagging thường giảm tốt nhất thành phần sai số nào?",
+  "opts": [
+   "Bias",
+   "Variance",
+   "Nhiễu bất khả giảm",
+   "Giảm bias và variance như nhau"
+  ],
+  "answer": "Lấy trung bình các mô hình có sai số ít tương quan giúp giảm phương sai.",
+  "detail": "Nếu M mô hình có sai số độc lập và cùng phương sai v thì trung bình của chúng có phương sai v/M. Khi các mô hình tương quan dương, mức giảm nhỏ hơn. Sai lệch có hệ thống chung vẫn có thể tồn tại."
+ },
+ {
+  "id": "8.6",
+  "key": "B",
+  "title": "Random Forest chọn ngẫu nhiên đặc trưng tại mỗi nút chủ yếu để làm gì?",
+  "opts": [
+   "Luôn tăng độ chính xác từng cây",
+   "Giảm tương quan giữa các cây",
+   "Giảm số cây bắt buộc",
+   "Chỉ để tăng tốc"
+  ],
+  "answer": "Chọn ngẫu nhiên tập con đặc trưng làm giảm tương quan giữa các cây.",
+  "detail": "Nếu một biến rất mạnh luôn được xét, nhiều cây sẽ chọn cùng phép chia đầu và dễ mắc lỗi giống nhau. Chỉ xét một tập con ngẫu nhiên tạo cơ hội cho các biến khác và giúp các cây đa dạng hơn."
+ },
+ {
+  "id": "8.7",
+  "key": "B",
+  "title": "Với p đặc trưng, số biến thường xét mỗi nút của Random Forest phân loại là bao nhiêu?",
+  "opts": [
+   "p",
+   "√p",
+   "log₂ p",
+   "p/3"
+  ],
+  "answer": "Quy tắc phổ biến cho phân loại Random Forest là xét khoảng √p đặc trưng tại mỗi nút, với p là tổng số đặc trưng.",
+  "detail": "Nếu p = 100 thì √p = 10. Tại mỗi nút, cây tìm phép chia trong một nhóm biến được lấy ngẫu nhiên. Nhóm này có thể thay đổi ở nút sau."
+ },
+ {
+  "id": "8.8",
+  "key": "C",
+  "title": "Đánh giá Out-of-bag (OOB) được thực hiện thế nào?",
+  "opts": [
+   "Tính lỗi trên dữ liệu từng cây đã học",
+   "Chỉ liệt kê mẫu vắng mặt",
+   "Dự đoán từng mẫu bằng các cây chưa dùng mẫu đó",
+   "Chọn đặc trưng"
+  ],
+  "answer": "OOB đánh giá một quan sát bằng các mô hình mà mẫu bootstrap huấn luyện của chúng không chứa quan sát đó.",
+  "detail": "Nếu mẫu A chỉ vắng mặt khi huấn luyện cây 2 và 5, hãy dùng hai cây đó để dự đoán A. Lặp cho từng mẫu rồi so với nhãn thật. B mô tả nhóm mẫu bị bỏ ngoài, C mô tả cách dùng chúng để đánh giá."
+ },
+ {
+  "id": "8.9",
+  "key": "B",
+  "title": "Bagging hồi quy thường gộp dự đoán thế nào?",
+  "opts": [
+   "Trung vị",
+   "Trung bình cộng",
+   "Biểu quyết đa số",
+   "Lấy cây đầu tiên"
+  ],
+  "answer": "Bagging hồi quy thường lấy trung bình dự đoán của các mô hình thành phần.",
+  "detail": "Ba mô hình dự đoán 2, 4, 12 thì trung bình là 6. Trung vị là 4 nên hai cách cho kết quả khác nhau. Bỏ phiếu đa số thường dành cho nhãn phân loại."
+ },
+ {
+  "id": "8.10",
+  "key": "C",
+  "title": "Boosting huấn luyện mô hình con theo cách nào?",
+  "opts": [
+   "Độc lập",
+   "Song song hoàn toàn",
+   "Tuần tự để cải thiện lỗi hiện có",
+   "Cùng một mẫu bootstrap"
+  ],
+  "answer": "Boosting huấn luyện tuần tự, mỗi mô hình mới cải thiện sai số của tổ hợp hiện tại.",
+  "detail": "Sau mỗi vòng, mô hình tổng hợp thay đổi nên lỗi hoặc trọng số dùng cho vòng tiếp theo cũng thay đổi. Mô hình mới cần biết kết quả hiện có để tập trung vào phần còn dự đoán kém."
+ },
+ {
+  "id": "8.11",
+  "key": "B",
+  "title": "AdaBoost cập nhật gì sau mỗi vòng?",
+  "opts": [
+   "Nhãn dữ liệu",
+   "Trọng số mẫu huấn luyện",
+   "Số đặc trưng",
+   "Hàm mất mát"
+  ],
+  "answer": "AdaBoost cập nhật trọng số mẫu, tăng mức chú ý cho các mẫu vừa bị phân loại sai.",
+  "detail": "Với nhãn ±1, trọng số mẫu được nhân với exp(−αyh(x)) rồi chuẩn hóa. Mẫu sai có yh(x) = −1 nên hệ số tăng khi α dương, khiến vòng sau chú ý hơn tới mẫu đó."
+ },
+ {
+  "id": "8.12",
+  "key": "B",
+  "title": "Với α = ½ ln((1−ε)/ε) và ε = 0,1, α xấp xỉ bao nhiêu?",
+  "opts": [
+   "0",
+   "1,1",
+   "2,2",
+   "0,5"
+  ],
+  "answer": "α = ½ ln((1−0,1)/0,1) = ½ ln 9 ≈ 1,099, xấp xỉ 1,1.",
+  "detail": "Trước tiên tính tỷ số đúng trên sai là 0,9/0,1 = 9. Log tự nhiên của 9 khoảng 2,197. Nhân với ½ được 1,099. Phương án 2,2 bỏ quên hệ số ½."
+ },
+ {
+  "id": "8.13",
+  "key": "B",
+  "title": "Trong AdaBoost nhị phân, điều kiện để bộ học yếu có trọng số dương với lỗi khác 0 là gì?",
+  "opts": [
+   "ε ≥ 0,5",
+   "ε < 0,5",
+   "ε = 1",
+   "Không phụ thuộc ε"
+  ],
+  "answer": "Với AdaBoost nhị phân chuẩn, weak learner có lỗi có trọng số dưới 0,5 cho hệ số α dương.",
+  "detail": "Khi 0 &lt; ε &lt; 0,5 thì (1−ε)/ε &gt; 1 nên log dương. Nếu ε = 0,5 thì α = 0, mô hình không đóng góp vào biểu quyết. Nếu ε = 0 thì đã phân đúng toàn bộ mẫu có trọng số và có thể dừng."
+ },
+ {
+  "id": "8.14",
+  "key": "B",
+  "title": "Gradient Boosting có điểm gì đặc trưng so với AdaBoost?",
+  "opts": [
+   "Dùng bagging",
+   "Khớp gradient âm của loss qua từng vòng",
+   "Chỉ dùng hồi quy",
+   "Không điều chỉnh mô hình"
+  ],
+  "answer": "Gradient Boosting khớp các mô hình mới với gradient âm của loss, tức phần dư trong trường hợp squared loss.",
+  "detail": "Gradient Boosting tính hướng giảm loss theo từng dự đoán hiện tại và huấn luyện bộ học mới để xấp xỉ hướng ấy. Với loss khác bình phương, giá trị cần khớp có thể khác phần dư thông thường."
+ },
+ {
+  "id": "8.15",
+  "key": "C",
+  "title": "Với loss ½(y−F)², cây mới trong Gradient Boosting khớp với gì?",
+  "opts": [
+   "Nhãn y",
+   "Trọng số mẫu",
+   "Phần dư y − F hiện tại",
+   "Đặc trưng ngẫu nhiên"
+  ],
+  "answer": "Với squared loss, phần dư là y−Fₘ₋₁(x).",
+  "detail": "Đạo hàm của ½(y−F)² theo F là F−y. Đảo dấu được y−F. Nếu y = 10 mà dự đoán hiện tại là 7, mục tiêu sửa sai là +3. Với tốc độ học 0,1 và khớp đúng, dự đoán mới là 7,3."
+ },
+ {
+  "id": "8.16",
+  "key": "B",
+  "title": "Vì sao Random Forest thường ít quá khớp hơn cây đơn?",
+  "opts": [
+   "Ít cây hơn",
+   "Ngẫu nhiên hóa và lấy trung bình giúp giảm phương sai",
+   "Luôn dùng toàn bộ đặc trưng",
+   "Cắt tỉa mọi cây"
+  ],
+  "answer": "Trung bình nhiều cây được ngẫu nhiên hóa giúp giảm phương sai và thường giảm overfitting so với một cây đơn.",
+  "detail": "Một thay đổi nhỏ trong dữ liệu có thể khiến cây sâu đổi cả nhánh. Bootstrap và chọn biến ngẫu nhiên tạo nhiều cây có phản ứng khác nhau. Khi gộp dự đoán, dao động riêng của từng cây giảm đi."
+ },
+ {
+  "id": "8.17",
+  "key": "C",
+  "title": "XGBoost phát triển từ phương pháp nào?",
+  "opts": [
+   "Random Forest",
+   "Bagging",
+   "Gradient Boosting",
+   "AdaBoost"
+  ],
+  "answer": "XGBoost là một hệ thống triển khai và cải tiến gradient boosting với regularization và tối ưu tính toán.",
+  "detail": "Mỗi vòng bổ sung cây để cải thiện hàm mục tiêu hiện có. XGBoost dùng thông tin đạo hàm bậc một và bậc hai với các loss phù hợp, đồng thời phạt độ phức tạp của cây."
+ },
+ {
+  "id": "8.18",
+  "key": "B",
+  "title": "OOB có thể giúp thay cho bước nào?",
+  "opts": [
+   "Huấn luyện mô hình",
+   "Ước lượng lỗi tổng quát bằng tập giữ lại",
+   "Thu thập dữ liệu gốc",
+   "Lập ma trận nhầm lẫn"
+  ],
+  "answer": "OOB có thể cung cấp ước lượng hiệu năng tổng quát hóa mà không cần tách riêng validation trong thiết lập bagging phù hợp.",
+  "detail": "Khi các quan sát độc lập và đủ cây, OOB cho ước lượng lỗi trên những mẫu từng cây chưa học. Nếu dùng OOB nhiều lần để chọn cấu hình, nên đánh giá cuối trên test riêng để tránh thiên lệch lựa chọn."
+ },
+ {
+  "id": "8.19",
+  "key": "C",
+  "title": "Khi số cây Random Forest rất lớn, điều gì thường xảy ra?",
+  "opts": [
+   "Nhanh chóng quá khớp",
+   "Lỗi OOB luôn tăng",
+   "Lỗi tổng quát giảm rồi ổn định",
+   "Phương sai tăng mạnh"
+  ],
+  "answer": "Khi số cây tăng, lỗi thường ổn định dần nhờ trung bình hóa. Không bảo đảm giảm ở mọi lần thêm cây.",
+  "detail": "Khi số cây còn ít, mỗi cây mới có thể thay đổi đáng kể kết quả. Khi đã có rất nhiều cây, đóng góp riêng của một cây nhỏ dần. Lỗi thường ổn định quanh một mức và có thể dao động nhẹ."
+ },
+ {
+  "id": "8.20",
+  "key": "C",
+  "title": "Với mô hình bias thấp, variance cao, bagging thường tác động ra sao?",
+  "opts": [
+   "Chỉ giảm bias",
+   "Tăng mạnh bias và giảm variance",
+   "Giảm variance, bias gần như giữ nguyên",
+   "Tăng cả hai"
+  ],
+  "answer": "Bagging thường giảm variance của mô hình cơ sở, trong khi bias có thể gần như giữ nguyên.",
+  "detail": "Nếu các mô hình cùng dự đoán quanh giá trị đúng nhưng dao động mạnh, lấy trung bình giúp các sai lệch ngẫu nhiên bù nhau. Nếu mọi mô hình cùng dự đoán thấp hơn thực tế 5 đơn vị, lấy trung bình vẫn giữ phần lệch chung đó."
+ }
+];
+const $=id=>document.getElementById(id), chapters=['Tất cả','Giới thiệu về học máy','Hồi quy tuyến tính và quá khớp','Gradient Descent và Perceptron','Mạng nơ-ron nhân tạo','Cây quyết định','Logistic Regression và SVM','Học không giám sát','Học kết hợp'];
+chapters.slice(1).forEach((t,i)=>$('scope').add(new Option((i+1)+'. '+t,i+1)));
+const bank=Object.fromEntries(data.map(q=>[q.id,q])),key='hocmay-170-v1';
+let state={scope:'0',answers:{},sessions:{}};
+try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
+const group=()=>data.filter(q=>state.scope==='0'||q.id.startsWith(state.scope+'.')).map(q=>q.id);
+const session=()=>state.sessions[state.scope]??={order:group(),idx:0};
+const correct=(id,letter)=>bank[id].key.includes(letter);
+function stats(ids){const done=ids.filter(i=>answers()[i]),bad=done.filter(i=>!correct(i,answers()[i]));return {bad,done:done.length,right:done.length-bad.length,left:ids.length-done.length}}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));$('saved').textContent='Tiến độ được lưu trên trình duyệt này.'}catch{$('saved').textContent='Trình duyệt chỉ giữ tiến độ trong phiên hiện tại.'}}
+function move(i){session().idx=i;render();window.scrollTo(0,0)}
+function render(){
+const s=session(),ids=s.order,id=ids[s.idx],q=bank[id],a=answers()[id],n=stats(ids),ch=id.split('.')[0];
+$('scope').value=state.scope;
+$('tag').textContent='Câu '+id+'  ·  '+chapters[ch];$('pos').textContent=(s.idx+1)+' / '+ids.length;
+$('question').textContent=q.title;$('choices').replaceChildren();
+q.opts.forEach((t,i)=>{const l='ABCD'[i],b=document.createElement('button'),badge=document.createElement('b');badge.textContent=l;b.append(badge,document.createTextNode(t));b.className='choice';b.disabled=!!a;if(a)b.classList.add(correct(id,l)?'good':a===l?'bad':'other');b.onclick=()=>{answers()[id]=l;render()};$('choices').append(b)});
+const f=$('feedback');f.hidden=!a;f.replaceChildren();
+if(a){let ok=correct(id,a);f.innerHTML='<strong class="'+(ok?'':'wrong')+'">'+(ok?'Chính xác':'Bạn chọn '+a+' · Chưa đúng')+' · Đáp án '+(id==='5.2'?'B hoặc C':q.key)+'</strong><p>'+q.answer+'</p><p>'+q.detail+'</p>'}
+$('mode').textContent=s.review?'Ôn câu sai':'Tiến độ';$('count').textContent=n.done+' / '+ids.length;
+$('bar').max=ids.length;$('bar').value=n.done;
+$('right').textContent=n.right;$('wrong').textContent=n.bad.length;$('left').textContent=n.left;
+$('prev').disabled=!s.idx;$('next').textContent=s.idx===ids.length-1?'Xem kết quả':'Câu tiếp →';
+$('skip').disabled=!n.left;$('retry').textContent=s.review?'Về bộ câu hỏi':'Luyện lại câu sai ('+n.bad.length+')';$('retry').disabled=!s.review&&!n.bad.length;
+const map=$('map');map.replaceChildren();
+ids.forEach((k,i)=>{let b=document.createElement('button'),v=answers()[k];b.textContent=k;b.className=(v?correct(k,v)?'good':'bad':'')+(id===k?' active':'');b.setAttribute('aria-label','Câu '+k+(v?correct(k,v)?' đúng':' sai':' chưa làm'));b.onclick=()=>move(i);map.append(b)});
+let b=map.children[s.idx];map.scrollTop+=b.getBoundingClientRect().top-map.getBoundingClientRect().top-map.clientHeight/2+18;save()
+}
+
+function answers(){return session().review?session().practice:state.answers}
+function summary(){const ids=session().order,n=stats(ids);
+$('summary').textContent='Đúng '+n.right+'/'+ids.length+' câu  ·  '+(10*n.right/ids.length).toFixed(2).replace('.',',')+' / 10 điểm\nSai '+n.bad.length+' câu  ·  Chưa làm '+n.left+' câu\n\n'+chapters.slice(1).map((t,i)=>{const g=ids.filter(id=>id.startsWith((i+1)+'.'));return g.length?'Chương '+(i+1)+'     '+stats(g).right+'/'+g.length+' đúng':''}).filter(Boolean).join('\n')+'\n\nĐiểm tính trên toàn bộ lượt hiện tại. Câu bỏ trống chưa được tính điểm.';
+$('again').disabled=!n.bad.length;$('result').showModal()}
+function retry(){const s=session(),bad=stats(s.order).bad;if(!bad.length)return;
+state.sessions[state.scope]={review:true,practice:{},order:bad,idx:0,base:s.base||s};move(0)}
+$('scope').onchange=e=>{state.scope=e.target.value;render()};
+$('prev').onclick=()=>move(Math.max(0,session().idx-1));
+$('next').onclick=()=>session().idx+1<session().order.length?move(session().idx+1):summary();
+$('finish').onclick=summary;$('closeBtn').onclick=()=>$('result').close();
+$('again').onclick=()=>{$('result').close();retry()};
+$('retry').onclick=()=>{const s=session();if(!s.review)return retry();state.sessions[state.scope]=s.base;move(s.base.idx)};
+$('skip').onclick=()=>{const {order,idx}=session();for(let j=1;j<=order.length;j++){let i=(idx+j)%order.length;if(!answers()[order[i]])return move(i)}};
+$('shuffle').onclick=()=>{let arr=session().order;for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}move(0)};
+$('reset').onclick=()=>{let s=session();if(stats(s.order).done&&!confirm('Xóa các lựa chọn trong '+(s.review?'lượt ôn câu sai':state.scope==='0'?'toàn bộ 8 chương':'chương '+state.scope)+' để làm lại?'))return;
+if(s.review)s.practice={};else{group().forEach(i=>delete state.answers[i]);if(state.scope==='0')state.sessions={};else{delete state.sessions[state.scope];if(state.sessions['0']?.review)state.sessions['0']=state.sessions['0'].base}}
+move(0)};
+document.addEventListener('keydown',e=>{if(e.altKey||e.metaKey||e.ctrlKey||e.repeat||$('result').open||e.target.tagName==='SELECT')return;
+if(/^[a-d]$/i.test(e.key))$('choices').children['ABCD'.indexOf(e.key.toUpperCase())]?.click();
+if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
+render()
+</script></body></html>
